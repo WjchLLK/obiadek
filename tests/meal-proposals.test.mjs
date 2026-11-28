@@ -60,6 +60,14 @@ void test("AND across categories, OR within multi-select, empty and invalid resu
   assert.throws(() => validateCandidates({ candidates: [candidate(), invalid] }, input));
 });
 
+void test("rejects contradictory absence and ingredient tags", () => {
+  for (const category of /** @type {const} */ (["meat", "carbohydrate"])) {
+    const item = candidate();
+    item.tags[category].push("none");
+    assert.throws(() => validateCandidates({ candidates: [item] }, criteria([[category, "none"]])));
+  }
+});
+
 void test("deduplicates names and rounds costs with a maximum of three", () => {
   const values = [
     candidate("A", 999),

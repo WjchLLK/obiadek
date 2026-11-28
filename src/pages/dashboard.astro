@@ -100,6 +100,7 @@ const multiple = [
 <script>
   const form = document.querySelector<HTMLFormElement>("#criteria-form")!;
   const submit = document.querySelector<HTMLButtonElement>("#submit")!;
+  const criteriaFields = form.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input, select");
   const message = document.querySelector<HTMLElement>("#message")!;
   const results = document.querySelector<HTMLElement>("#results")!;
   const list = document.querySelector<HTMLUListElement>("#proposal-list")!;
@@ -107,10 +108,14 @@ const multiple = [
   const back = document.querySelector<HTMLButtonElement>("#back")!;
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    const criteria = new FormData(form);
+    criteriaFields.forEach((field) => {
+      field.disabled = true;
+    });
     submit.disabled = true;
     message.textContent = "Szukamy propozycji…";
     try {
-      const response = await fetch("/api/meal-proposals", { method: "POST", body: new FormData(form) });
+      const response = await fetch("/api/meal-proposals", { method: "POST", body: criteria });
       if (!response.ok) {
         message.textContent =
           response.status === 400
@@ -143,6 +148,9 @@ const multiple = [
     } catch {
       message.textContent = "Usługa jest teraz niedostępna. Spróbuj ponownie.";
     } finally {
+      criteriaFields.forEach((field) => {
+        field.disabled = false;
+      });
       submit.disabled = false;
     }
   });

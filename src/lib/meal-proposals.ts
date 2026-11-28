@@ -104,6 +104,8 @@ export function validateCandidates(value: unknown, criteria: Criteria): Candidat
         new Set(values).size !== values.length
       )
         throw new Error("Invalid response");
+      if ((category === "meat" || category === "carbohydrate") && values.includes("none") && values.length > 1)
+        throw new Error("Invalid response");
     }
     const candidate = item as unknown as Candidate;
     const matches =
