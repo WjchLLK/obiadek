@@ -15,9 +15,12 @@ void test("sends structured request and returns controlled response", async () =
   /** @type {typeof globalThis.fetch} */
   const fetch = (url, init) => {
     assert.equal(url, "https://openrouter.ai/api/v1/chat/completions");
-    assert.equal(typeof init?.body, "string");
-    assert.match(/** @type {string} */ (init?.body), /"require_parameters":true/);
-    assert.match(/** @type {string} */ (init?.body), /"strict":true/);
+    if (typeof init?.body !== "string") throw new Error("Expected a JSON request");
+    assert.match(init.body, /"require_parameters":true/);
+    assert.match(init.body, /"strict":true/);
+    if (init.body.includes('"uniqueItems"')) {
+      return Promise.resolve(new Response("Unsupported schema keyword", { status: 400 }));
+    }
     return Promise.resolve(
       reply(
         JSON.stringify({

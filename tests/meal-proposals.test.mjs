@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { parseCriteria, selectProposals, validateCandidates } from "../src/lib/meal-proposals.ts";
+import { handleMealProposalRequest } from "../src/lib/meal-proposal-request.ts";
 
 /** @param {[string, string][]} entries */
 function criteria(entries = []) {
@@ -75,4 +76,20 @@ void test("deduplicates names and rounds costs with a maximum of three", () => {
   );
   assert.equal(selectProposals([candidate("D", 1250)], () => 0)[0].costZl, 15);
   assert.throws(() => validateCandidates({ candidates: Array.from({ length: 11 }, () => candidate()) }, criteria()));
+});
+
+void test("request authentication and origin are enforced before generating", async () => {
+  let invoked = false;
+  const generate = () => {
+    invoked = true;
+    return Promise.resolve([]);
+  };
+  const request = () =>
+    new Request("https://example.com/api/meal-proposals", {
+      method: "POST",
+      headers: { origin: "https://evil.example" },
+    });
+  assert.equal((await handleMealProposalRequest(request(), false, generate)).status, 401);
+  assert.equal((await handleMealProposalRequest(request(), true, generate)).status, 400);
+  assert.equal(invoked, false);
 });

@@ -105,7 +105,7 @@ export function validateCandidates(value: unknown, criteria: Criteria): Candidat
       )
         throw new Error("Invalid response");
     }
-    const candidate = item as Candidate;
+    const candidate = item as unknown as Candidate;
     const matches =
       single.every((category) => !criteria[category] || candidate.tags[category].includes(criteria[category])) &&
       multiple.every(

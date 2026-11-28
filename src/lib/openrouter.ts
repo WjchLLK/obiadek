@@ -8,7 +8,6 @@ const tagProperties = Object.fromEntries(
       type: "array",
       minItems: 1,
       maxItems: Object.keys(values).length,
-      uniqueItems: true,
       items: { type: "string", enum: Object.keys(values) },
     },
   ]),

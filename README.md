@@ -155,6 +155,11 @@ The default model is `openai/gpt-4o`. Never commit a real key. In Cloudflare Wor
 `OPENROUTER_API_KEY` as a secret and `OPENROUTER_MODEL` as a server-side variable if overriding the default.
 The provider estimates total cost and preparation time; neither is guaranteed to be accurate.
 
+Run the deterministic tests with `node --test tests/meal-proposals.test.mjs tests/openrouter.test.mjs`.
+For a manual smoke test, sign in on a local instance configured with a real OpenRouter key, submit
+criteria on `/dashboard`, and check the estimates and return-to-criteria flow. Test empty and error
+responses with a controlled provider response; never use production secrets in CI.
+
 ## Deployment
 
 This project deploys to [Cloudflare Workers](https://workers.cloudflare.com/).
