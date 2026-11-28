@@ -151,8 +151,9 @@ Route protection is handled in `src/middleware.ts`. Add paths to the `PROTECTED_
 
 Meal proposal generation requires an OpenRouter API key and a model that supports strict structured outputs.
 Set `OPENROUTER_API_KEY` and optionally `OPENROUTER_MODEL` in both `.env` and `.dev.vars` locally.
-The default model is `openai/gpt-4o`. Never commit a real key. In Cloudflare Workers, configure
-`OPENROUTER_API_KEY` as a secret and `OPENROUTER_MODEL` as a server-side variable if overriding the default.
+`OPENROUTER_API_KEY` must be configured as a Cloudflare Workers secret. `wrangler.jsonc` sets the deployed
+`OPENROUTER_MODEL` to `openai/gpt-4o-mini`; change it there to use another model. Astro falls back to
+`openai/gpt-4o` when no model is configured.
 The provider estimates total cost and preparation time; neither is guaranteed to be accurate.
 
 Run the deterministic tests with `node --test tests/meal-proposals.test.mjs tests/openrouter.test.mjs`.

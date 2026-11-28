@@ -6,6 +6,9 @@
   "compatibility_flags": ["nodejs_compat"],
   "previews": {},
   "preview_urls": true,
+  "vars": {
+    "OPENROUTER_MODEL": "openai/gpt-4o-mini",
+  },
   "assets": {
     "binding": "ASSETS",
     "directory": "./dist",
