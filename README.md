@@ -147,6 +147,14 @@ SUPABASE_KEY=<anon-key>
 
 Route protection is handled in `src/middleware.ts`. Add paths to the `PROTECTED_ROUTES` array there to require authentication.
 
+## Meal proposal provider
+
+Meal proposal generation requires an OpenRouter API key and a model that supports strict structured outputs.
+Set `OPENROUTER_API_KEY` and optionally `OPENROUTER_MODEL` in both `.env` and `.dev.vars` locally.
+The default model is `openai/gpt-4o`. Never commit a real key. In Cloudflare Workers, configure
+`OPENROUTER_API_KEY` as a secret and `OPENROUTER_MODEL` as a server-side variable if overriding the default.
+The provider estimates total cost and preparation time; neither is guaranteed to be accurate.
+
 ## Deployment
 
 This project deploys to [Cloudflare Workers](https://workers.cloudflare.com/).
