@@ -27,7 +27,7 @@
 - `npx astro check`: PASS, 0 errors, 0 warnings, 0 hints.
 - `npm run lint`: PASS.
 - Manual verification: all three Progress items are checked; user confirmed the configuration review, real OpenRouter proposals, criteria changes and mobile layout in the conversation. Controlled empty/error states were exercised in the browser during implementation.
-- Scope based on implementation commits `ad6c0ada17` and `bf9875eb6f`; `src/lib/meal-proposal-request.ts` is an additional request-handler module supporting the planned endpoint and tests. Planned middleware and global stylesheet changes were unnecessary because existing session population and local Tailwind utilities provide the required behavior.
+- Scope based on implementation commits `b75433b` and `4db7c3e`; `src/lib/meal-proposal-request.ts` is an additional request-handler module supporting the planned endpoint and tests. Planned middleware and global stylesheet changes were unnecessary because existing session population and local Tailwind utilities provide the required behavior.
 
 ## Findings
 

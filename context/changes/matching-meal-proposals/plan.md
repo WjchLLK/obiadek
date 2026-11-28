@@ -155,21 +155,21 @@ Brak migracji danych. Wdrożenie wymaga ustawienia klucza OpenRouter oraz ewentu
 
 #### Automated
 
-- [x] 1.1 Testy kontraktu kryteriów i kosztu przechodzą: `node --test tests/meal-proposals.test.mjs`. — ad6c0ada17
-- [x] 1.2 Testy integracji OpenRouter z kontrolowaną odpowiedzią HTTP przechodzą: `node --test tests/openrouter.test.mjs`. — ad6c0ada17
+- [x] 1.1 Testy kontraktu kryteriów i kosztu przechodzą: `node --test tests/meal-proposals.test.mjs`. — b75433b
+- [x] 1.2 Testy integracji OpenRouter z kontrolowaną odpowiedzią HTTP przechodzą: `node --test tests/openrouter.test.mjs`. — b75433b
 
 #### Manual
 
-- [x] 1.3 Przegląd konfiguracji potwierdza, że klucz jest wyłącznie serwerowy i nie występuje w przykładach ani logach. — ad6c0ada17
+- [x] 1.3 Przegląd konfiguracji potwierdza, że klucz jest wyłącznie serwerowy i nie występuje w przykładach ani logach. — b75433b
 
 ### Phase 2: Formularz i wyniki na chronionym panelu
 
 #### Automated
 
-- [x] 2.1 Testy logiki i integracji przechodzą: `node --test tests/meal-proposals.test.mjs tests/openrouter.test.mjs`. — bf9875eb6f
-- [x] 2.2 Sprawdzenie typów i lint przechodzą: `npx astro check` oraz `npm run lint`. — bf9875eb6f
+- [x] 2.1 Testy logiki i integracji przechodzą: `node --test tests/meal-proposals.test.mjs tests/openrouter.test.mjs`. — 4db7c3e
+- [x] 2.2 Sprawdzenie typów i lint przechodzą: `npx astro check` oraz `npm run lint`. — 4db7c3e
 
 #### Manual
 
-- [x] 2.3 Na zalogowanej sesji Android lub w widoku mobilnym formularz generuje do trzech propozycji, zachowuje kryteria przy powrocie i nie przewija się poziomo. — bf9875eb6f
-- [x] 2.4 Z prawdziwym OpenRouter sprawdzić poprawny wynik; brak propozycji i błąd usługi sprawdzić z kontrolowaną odpowiedzią. Jakość i ceny są jawnie orientacyjne. — bf9875eb6f
+- [x] 2.3 Na zalogowanej sesji Android lub w widoku mobilnym formularz generuje do trzech propozycji, zachowuje kryteria przy powrocie i nie przewija się poziomo. — 4db7c3e
+- [x] 2.4 Z prawdziwym OpenRouter sprawdzić poprawny wynik; brak propozycji i błąd usługi sprawdzić z kontrolowaną odpowiedzią. Jakość i ceny są jawnie orientacyjne. — 4db7c3e
