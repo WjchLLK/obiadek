@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { parseRecipeRequest, recipeSchema, validateRecipeContent } from "../src/lib/meal-recipe.ts";
 import { handleMealRecipeRequest } from "../src/lib/meal-recipe-request.ts";
+import { GET as sessionStatus } from "../src/pages/api/auth/session.ts";
 
 const ingredient = () => ({ name: "Ryż", quantity: "2", unit: "szklanki" });
 const content = () => ({ ingredients: [ingredient()], steps: ["Ugotuj"] });
@@ -114,4 +115,16 @@ void test("request enforces authorization, origin, validation and binds identity
   const failure = await handleMealRecipeRequest(request(form()), true, () => Promise.reject(new Error("secret")));
   assert.equal(failure.status, 503);
   assert.deepEqual(await failure.json(), { error: "service_unavailable" });
+});
+
+void test("session status distinguishes an authenticated user without caching", async () => {
+  for (const [user, status] of [
+    [null, 401],
+    [{ id: "user" }, 204],
+  ]) {
+    const response = await sessionStatus({ locals: { user } });
+    assert.equal(response.status, status);
+    assert.equal(response.headers.get("cache-control"), "no-store");
+    assert.equal(await response.text(), "");
+  }
 });

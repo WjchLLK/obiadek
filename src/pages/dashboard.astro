@@ -16,114 +16,138 @@ const multiple = [
 
 <Layout title="Zaplanuj obiad — Obiadek">
   <main class="mx-auto min-h-screen max-w-2xl px-4 py-8 text-slate-900">
-    <header class="mb-8 flex items-center justify-between gap-4">
-      <a href="/dashboard" class="text-xl font-bold text-emerald-800">
-        Obiadek
-      </a>
-      <form method="POST" action="/api/auth/signout">
-        <button class="min-h-11 rounded-lg border border-slate-400 px-4 text-sm font-semibold hover:bg-slate-100">
-          Wyloguj
+    <div id="app-header">
+      <header class="mb-8 flex items-center justify-between gap-4">
+        <a href="/dashboard" class="text-xl font-bold text-emerald-800">
+          Obiadek
+        </a>
+        <form id="signout" method="POST" action="/api/auth/signout">
+          <button class="min-h-11 rounded-lg border border-slate-400 px-4 text-sm font-semibold hover:bg-slate-100">
+            Wyloguj
+          </button>
+        </form>
+      </header>
+    </div>
+    <div id="meal-flow">
+      <h1 id="criteria-heading" tabindex="-1" class="mb-2 text-3xl font-bold">
+        Co dziś na obiad?
+      </h1>
+      <p class="mb-6 text-slate-600">Wybierz liczbę osób i opcjonalne kryteria. Koszt i czas są szacunkowe.</p>
+      <noscript>Do wyszukiwania propozycji włącz JavaScript.</noscript>
+      <form id="criteria-form" class="space-y-6">
+        <div>
+          <label for="people" class="mb-2 block font-semibold">
+            Liczba osób
+          </label>
+          <input
+            id="people"
+            name="people"
+            type="number"
+            min="1"
+            max="20"
+            value="5"
+            required
+            class="min-h-11 w-full rounded-lg border border-slate-400 bg-white px-3"
+          />
+        </div>
+        {single.map(([key, label]) => (
+          <div>
+            <label for={key} class="mb-2 block font-semibold">
+              {label}
+            </label>
+            <select id={key} name={key} class="min-h-11 w-full rounded-lg border border-slate-400 bg-white px-3">
+              <option value="">Bez preferencji</option>
+              {Object.entries(options[key]).map(([value, text]) => (
+                <option value={value}>{text}</option>
+              ))}
+            </select>
+          </div>
+        ))}
+        {multiple.map(([key, label]) => (
+          <fieldset>
+            <legend class="mb-2 font-semibold">{label}</legend>
+            <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {Object.entries(options[key]).map(([value, text]) => (
+                <label class="flex min-h-11 items-center gap-3 rounded-lg border border-slate-300 px-3">
+                  <input type="checkbox" name={key} value={value} class="size-5 accent-emerald-700" />
+                  {text}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+        <button
+          id="submit"
+          type="submit"
+          class="min-h-12 w-full rounded-lg bg-emerald-800 px-5 font-semibold text-white hover:bg-emerald-900 disabled:opacity-60"
+        >
+          Szukaj propozycji
+        </button>
+        <button
+          id="previous-results"
+          type="button"
+          hidden
+          class="min-h-11 w-full rounded-lg border border-slate-400 px-4 font-semibold"
+        >
+          Wróć do poprzednich propozycji
         </button>
       </form>
-    </header>
-    <h1 id="criteria-heading" tabindex="-1" class="mb-2 text-3xl font-bold">
-      Co dziś na obiad?
-    </h1>
-    <p class="mb-6 text-slate-600">Wybierz liczbę osób i opcjonalne kryteria. Koszt i czas są szacunkowe.</p>
-    <noscript>Do wyszukiwania propozycji włącz JavaScript.</noscript>
-    <form id="criteria-form" class="space-y-6">
-      <div>
-        <label for="people" class="mb-2 block font-semibold">
-          Liczba osób
-        </label>
-        <input
-          id="people"
-          name="people"
-          type="number"
-          min="1"
-          max="20"
-          value="5"
-          required
-          class="min-h-11 w-full rounded-lg border border-slate-400 bg-white px-3"
-        />
-      </div>
-      {single.map(([key, label]) => (
-        <div>
-          <label for={key} class="mb-2 block font-semibold">
-            {label}
-          </label>
-          <select id={key} name={key} class="min-h-11 w-full rounded-lg border border-slate-400 bg-white px-3">
-            <option value="">Bez preferencji</option>
-            {Object.entries(options[key]).map(([value, text]) => (
-              <option value={value}>{text}</option>
-            ))}
-          </select>
+      <p id="message" role="status" aria-live="polite" class="my-5 text-slate-700"></p>
+      <section id="results" hidden aria-labelledby="results-heading">
+        <h2 id="results-heading" tabindex="-1" class="mb-4 text-2xl font-bold">
+          Propozycje obiadu
+        </h2>
+        <p class="mb-4 text-sm text-slate-600">Koszt całkowity i czas są orientacyjne.</p>
+        <ul id="proposal-list" class="space-y-3"></ul>
+        <button
+          id="back"
+          type="button"
+          class="mt-6 min-h-11 rounded-lg border border-slate-400 px-4 font-semibold hover:bg-slate-100"
+        >
+          Zmień kryteria
+        </button>
+      </section>
+      <section id="recipe" hidden aria-labelledby="recipe-heading">
+        <h2 id="recipe-heading" tabindex="-1" class="mb-4 text-2xl font-bold [overflow-wrap:anywhere]">
+          Przepis
+        </h2>
+        <p id="recipe-status" role="status" aria-live="polite" class="my-4"></p>
+        <div id="recipe-content" hidden class="[overflow-wrap:anywhere]">
+          <p id="recipe-people" class="mb-2"></p>
+          <p class="mb-4 text-sm text-slate-600">Przepis wygenerowany przez AI — sprawdź jego treść</p>
+          <h3 class="mb-2 text-xl font-semibold">Składniki</h3>
+          <ul id="ingredients" class="mb-6 list-inside list-disc space-y-2"></ul>
+          <h3 class="mb-2 text-xl font-semibold">Przygotowanie</h3>
+          <ol id="steps" class="list-inside list-decimal space-y-3"></ol>
         </div>
-      ))}
-      {multiple.map(([key, label]) => (
-        <fieldset>
-          <legend class="mb-2 font-semibold">{label}</legend>
-          <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            {Object.entries(options[key]).map(([value, text]) => (
-              <label class="flex min-h-11 items-center gap-3 rounded-lg border border-slate-300 px-3">
-                <input type="checkbox" name={key} value={value} class="size-5 accent-emerald-700" />
-                {text}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-      ))}
-      <button
-        id="submit"
-        type="submit"
-        class="min-h-12 w-full rounded-lg bg-emerald-800 px-5 font-semibold text-white hover:bg-emerald-900 disabled:opacity-60"
+        <button
+          id="retry-recipe"
+          type="button"
+          hidden
+          class="mt-4 min-h-11 rounded-lg bg-emerald-800 px-4 font-semibold text-white"
+        >
+          Spróbuj ponownie
+        </button>
+        <button
+          id="back-to-results"
+          type="button"
+          class="mt-6 min-h-11 rounded-lg border border-slate-400 px-4 font-semibold hover:bg-slate-100"
+        >
+          Wróć do propozycji
+        </button>
+      </section>
+    </div>
+    <section id="session-expired" hidden aria-labelledby="session-heading" class="my-4">
+      <h1 id="session-heading" tabindex="-1" class="mb-4 text-3xl font-bold">
+        Sesja wygasła
+      </h1>
+      <p>Ponowne logowanie spowoduje utratę bieżących propozycji i kryteriów.</p>
+      <a
+        href="/auth/signin"
+        class="mt-3 inline-flex min-h-11 items-center rounded-lg bg-emerald-800 px-4 font-semibold text-white"
       >
-        Szukaj propozycji
-      </button>
-    </form>
-    <p id="message" role="status" aria-live="polite" class="my-5 text-slate-700"></p>
-    <section id="results" hidden aria-labelledby="results-heading">
-      <h2 id="results-heading" tabindex="-1" class="mb-4 text-2xl font-bold">
-        Propozycje obiadu
-      </h2>
-      <p class="mb-4 text-sm text-slate-600">Koszt całkowity i czas są orientacyjne.</p>
-      <ul id="proposal-list" class="space-y-3"></ul>
-      <button
-        id="back"
-        type="button"
-        class="mt-6 min-h-11 rounded-lg border border-slate-400 px-4 font-semibold hover:bg-slate-100"
-      >
-        Zmień kryteria
-      </button>
-    </section>
-    <section id="recipe" hidden aria-labelledby="recipe-heading">
-      <h2 id="recipe-heading" tabindex="-1" class="mb-4 text-2xl font-bold [overflow-wrap:anywhere]">
-        Przepis
-      </h2>
-      <p id="recipe-status" role="status" aria-live="polite" class="my-4"></p>
-      <div id="recipe-content" hidden class="[overflow-wrap:anywhere]">
-        <p id="recipe-people" class="mb-2"></p>
-        <p class="mb-4 text-sm text-slate-600">Przepis wygenerowany przez AI — sprawdź jego treść</p>
-        <h3 class="mb-2 text-xl font-semibold">Składniki</h3>
-        <ul id="ingredients" class="mb-6 list-inside list-disc space-y-2"></ul>
-        <h3 class="mb-2 text-xl font-semibold">Przygotowanie</h3>
-        <ol id="steps" class="list-inside list-decimal space-y-3"></ol>
-      </div>
-      <button
-        id="retry-recipe"
-        type="button"
-        hidden
-        class="mt-4 min-h-11 rounded-lg bg-emerald-800 px-4 font-semibold text-white"
-      >
-        Spróbuj ponownie
-      </button>
-      <button
-        id="back-to-results"
-        type="button"
-        class="mt-6 min-h-11 rounded-lg border border-slate-400 px-4 font-semibold hover:bg-slate-100"
-      >
-        Wróć do propozycji
-      </button>
+        Zaloguj się ponownie
+      </a>
     </section>
   </main>
 </Layout>
@@ -148,9 +172,29 @@ const multiple = [
   const steps = document.querySelector<HTMLOListElement>("#steps")!;
   const retry = document.querySelector<HTMLButtonElement>("#retry-recipe")!;
   const backToResults = document.querySelector<HTMLButtonElement>("#back-to-results")!;
+  const previousResults = document.querySelector<HTMLButtonElement>("#previous-results")!;
+  const sessionNotice = document.querySelector<HTMLElement>("#session-expired")!;
+  const mealFlow = document.querySelector<HTMLElement>("#meal-flow")!;
+  const appHeader = document.querySelector<HTMLElement>("#app-header")!;
+  const sessionHeading = document.querySelector<HTMLElement>("#session-heading")!;
   let savedCriteria: FormData | null = null;
   let selectedName = "";
   let activeRequest: AbortController | null = null;
+  let sessionExpired = false;
+
+  function updatePreviousResults() {
+    const current = JSON.stringify(Array.from(new FormData(form).entries()));
+    const saved = savedCriteria && JSON.stringify(Array.from(savedCriteria.entries()));
+    previousResults.hidden = !savedCriteria || current !== saved;
+  }
+
+  function expireSession() {
+    sessionExpired = true;
+    sessionNotice.hidden = false;
+    mealFlow.hidden = true;
+    appHeader.hidden = true;
+    sessionHeading.focus();
+  }
 
   async function loadRecipe() {
     if (!savedCriteria || activeRequest) return;
@@ -167,11 +211,13 @@ const multiple = [
       const response = await fetch("/api/meal-recipe", { method: "POST", body: data, signal: request.signal });
       if (activeRequest !== request) return;
       if (!response.ok) {
-        recipeStatus.textContent =
-          response.status === 401
-            ? "Sesja wygasła. Zaloguj się ponownie."
-            : "Nie udało się przygotować przepisu. Spróbuj ponownie.";
-        retry.hidden = false;
+        if (response.status === 401) {
+          recipeStatus.textContent = "";
+          expireSession();
+        } else {
+          recipeStatus.textContent = "Nie udało się przygotować przepisu. Spróbuj ponownie.";
+          retry.hidden = false;
+        }
         return;
       }
       const result: { recipe: Recipe } = await response.json();
@@ -205,6 +251,7 @@ const multiple = [
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (sessionExpired) return;
     const criteria = new FormData(form);
     criteriaFields.forEach((field) => {
       field.disabled = true;
@@ -214,12 +261,13 @@ const multiple = [
     try {
       const response = await fetch("/api/meal-proposals", { method: "POST", body: criteria });
       if (!response.ok) {
-        message.textContent =
-          response.status === 400
-            ? "Sprawdź podane kryteria."
-            : response.status === 401
-              ? "Sesja wygasła. Zaloguj się ponownie."
-              : "Usługa jest teraz niedostępna. Spróbuj ponownie.";
+        if (response.status === 401) {
+          message.textContent = "";
+          expireSession();
+        } else {
+          message.textContent =
+            response.status === 400 ? "Sprawdź podane kryteria." : "Usługa jest teraz niedostępna. Spróbuj ponownie.";
+        }
         return;
       }
       const data: { proposals: { name: string; costZl: number; minutes: number }[] } = await response.json();
@@ -262,24 +310,52 @@ const multiple = [
       criteriaFields.forEach((field) => {
         field.disabled = false;
       });
-      submit.disabled = false;
+      submit.disabled = sessionExpired;
     }
+  });
+  form.addEventListener("input", updatePreviousResults);
+  form.addEventListener("change", updatePreviousResults);
+  previousResults.addEventListener("click", () => {
+    form.hidden = true;
+    results.hidden = false;
+    message.textContent = list.childElementCount
+      ? ""
+      : "Nie wygenerowano propozycji dla tych kryteriów. Spróbuj je zmienić.";
+    heading.focus();
   });
   retry.addEventListener("click", () => {
     void loadRecipe();
   });
-  backToResults.addEventListener("click", () => {
+  backToResults.addEventListener("click", async () => {
     const request = activeRequest;
     activeRequest = null;
     request?.abort();
-    recipe.hidden = true;
-    results.hidden = false;
-    heading.focus();
+    backToResults.disabled = true;
+    retry.disabled = true;
+    if (request) recipeStatus.textContent = "Sprawdzamy sesję…";
+    try {
+      const response = await fetch("/api/auth/session", { cache: "no-store" });
+      if (response.status === 401) {
+        expireSession();
+        return;
+      }
+      if (!response.ok) throw new Error("Session check failed");
+      recipe.hidden = true;
+      results.hidden = false;
+      heading.focus();
+    } catch {
+      recipeStatus.textContent = "Nie udało się sprawdzić sesji. Sprawdź połączenie i spróbuj ponownie.";
+      if (request) retry.hidden = false;
+    } finally {
+      backToResults.disabled = false;
+      retry.disabled = false;
+    }
   });
   back.addEventListener("click", () => {
     results.hidden = true;
     form.hidden = false;
     message.textContent = "";
+    updatePreviousResults();
     document.querySelector<HTMLElement>("#criteria-heading")!.focus();
   });
 </script>
