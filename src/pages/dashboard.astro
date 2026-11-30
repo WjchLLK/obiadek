@@ -26,7 +26,9 @@ const multiple = [
         </button>
       </form>
     </header>
-    <h1 class="mb-2 text-3xl font-bold">Co dziś na obiad?</h1>
+    <h1 id="criteria-heading" tabindex="-1" class="mb-2 text-3xl font-bold">
+      Co dziś na obiad?
+    </h1>
     <p class="mb-6 text-slate-600">Wybierz liczbę osób i opcjonalne kryteria. Koszt i czas są szacunkowe.</p>
     <noscript>Do wyszukiwania propozycji włącz JavaScript.</noscript>
     <form id="criteria-form" class="space-y-6">
@@ -94,10 +96,41 @@ const multiple = [
         Zmień kryteria
       </button>
     </section>
+    <section id="recipe" hidden aria-labelledby="recipe-heading">
+      <h2 id="recipe-heading" tabindex="-1" class="mb-4 text-2xl font-bold [overflow-wrap:anywhere]">
+        Przepis
+      </h2>
+      <p id="recipe-status" role="status" aria-live="polite" class="my-4"></p>
+      <div id="recipe-content" hidden class="[overflow-wrap:anywhere]">
+        <p id="recipe-people" class="mb-2"></p>
+        <p class="mb-4 text-sm text-slate-600">Przepis wygenerowany przez AI — sprawdź jego treść</p>
+        <h3 class="mb-2 text-xl font-semibold">Składniki</h3>
+        <ul id="ingredients" class="mb-6 list-inside list-disc space-y-2"></ul>
+        <h3 class="mb-2 text-xl font-semibold">Przygotowanie</h3>
+        <ol id="steps" class="list-inside list-decimal space-y-3"></ol>
+      </div>
+      <button
+        id="retry-recipe"
+        type="button"
+        hidden
+        class="mt-4 min-h-11 rounded-lg bg-emerald-800 px-4 font-semibold text-white"
+      >
+        Spróbuj ponownie
+      </button>
+      <button
+        id="back-to-results"
+        type="button"
+        class="mt-6 min-h-11 rounded-lg border border-slate-400 px-4 font-semibold hover:bg-slate-100"
+      >
+        Wróć do propozycji
+      </button>
+    </section>
   </main>
 </Layout>
 
 <script>
+  import type { Recipe } from "@/lib/meal-recipe";
+
   const form = document.querySelector<HTMLFormElement>("#criteria-form")!;
   const submit = document.querySelector<HTMLButtonElement>("#submit")!;
   const criteriaFields = form.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input, select");
@@ -106,6 +139,70 @@ const multiple = [
   const list = document.querySelector<HTMLUListElement>("#proposal-list")!;
   const heading = document.querySelector<HTMLElement>("#results-heading")!;
   const back = document.querySelector<HTMLButtonElement>("#back")!;
+  const recipe = document.querySelector<HTMLElement>("#recipe")!;
+  const recipeHeading = document.querySelector<HTMLElement>("#recipe-heading")!;
+  const recipeStatus = document.querySelector<HTMLElement>("#recipe-status")!;
+  const recipeContent = document.querySelector<HTMLElement>("#recipe-content")!;
+  const recipePeople = document.querySelector<HTMLElement>("#recipe-people")!;
+  const ingredients = document.querySelector<HTMLUListElement>("#ingredients")!;
+  const steps = document.querySelector<HTMLOListElement>("#steps")!;
+  const retry = document.querySelector<HTMLButtonElement>("#retry-recipe")!;
+  const backToResults = document.querySelector<HTMLButtonElement>("#back-to-results")!;
+  let savedCriteria: FormData | null = null;
+  let selectedName = "";
+  let activeRequest: AbortController | null = null;
+
+  async function loadRecipe() {
+    if (!savedCriteria || activeRequest) return;
+    const request = new AbortController();
+    activeRequest = request;
+    const data = new FormData();
+    for (const [key, value] of savedCriteria.entries()) data.append(key, value);
+    data.append("name", selectedName);
+    recipeHeading.textContent = selectedName;
+    recipeContent.hidden = true;
+    retry.hidden = true;
+    recipeStatus.textContent = "Przygotowujemy przepis…";
+    try {
+      const response = await fetch("/api/meal-recipe", { method: "POST", body: data, signal: request.signal });
+      if (activeRequest !== request) return;
+      if (!response.ok) {
+        recipeStatus.textContent =
+          response.status === 401
+            ? "Sesja wygasła. Zaloguj się ponownie."
+            : "Nie udało się przygotować przepisu. Spróbuj ponownie.";
+        retry.hidden = false;
+        return;
+      }
+      const result: { recipe: Recipe } = await response.json();
+      if (activeRequest !== request) return;
+      recipeHeading.textContent = result.recipe.name;
+      recipePeople.textContent = `Liczba osób: ${result.recipe.people}`;
+      ingredients.replaceChildren(
+        ...result.recipe.ingredients.map((ingredient) => {
+          const item = document.createElement("li");
+          item.textContent = `${ingredient.name} — ${ingredient.quantity} ${ingredient.unit}`;
+          return item;
+        }),
+      );
+      steps.replaceChildren(
+        ...result.recipe.steps.map((step) => {
+          const item = document.createElement("li");
+          item.textContent = step;
+          return item;
+        }),
+      );
+      recipeStatus.textContent = "";
+      recipeContent.hidden = false;
+    } catch {
+      if (activeRequest !== request) return;
+      recipeStatus.textContent = "Nie udało się przygotować przepisu. Spróbuj ponownie.";
+      retry.hidden = false;
+    } finally {
+      if (activeRequest === request) activeRequest = null;
+    }
+  }
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const criteria = new FormData(form);
@@ -126,17 +223,31 @@ const multiple = [
         return;
       }
       const data: { proposals: { name: string; costZl: number; minutes: number }[] } = await response.json();
+      savedCriteria = criteria;
       list.replaceChildren();
       for (const proposal of data.proposals) {
         const item = document.createElement("li");
-        item.className = "rounded-xl border border-slate-300 bg-white p-4";
+        item.className = "rounded-xl border border-slate-300 bg-white p-4 [overflow-wrap:anywhere]";
         const name = document.createElement("h3");
         name.className = "text-lg font-semibold";
         name.textContent = proposal.name;
         const detail = document.createElement("p");
         detail.className = "mt-2 text-slate-600";
         detail.textContent = `Około ${proposal.costZl} zł · ${proposal.minutes} min`;
-        item.append(name, detail);
+        const choose = document.createElement("button");
+        choose.type = "button";
+        choose.className = "mt-3 min-h-11 rounded-lg bg-emerald-800 px-4 font-semibold text-white";
+        choose.textContent = `Wybierz: ${proposal.name}`;
+        choose.addEventListener("click", () => {
+          if (activeRequest) return;
+          selectedName = proposal.name;
+          results.hidden = true;
+          recipe.hidden = false;
+          recipeHeading.textContent = selectedName;
+          recipeHeading.focus();
+          void loadRecipe();
+        });
+        item.append(name, detail, choose);
         list.append(item);
       }
       message.textContent = data.proposals.length
@@ -154,10 +265,21 @@ const multiple = [
       submit.disabled = false;
     }
   });
+  retry.addEventListener("click", () => {
+    void loadRecipe();
+  });
+  backToResults.addEventListener("click", () => {
+    const request = activeRequest;
+    activeRequest = null;
+    request?.abort();
+    recipe.hidden = true;
+    results.hidden = false;
+    heading.focus();
+  });
   back.addEventListener("click", () => {
     results.hidden = true;
     form.hidden = false;
     message.textContent = "";
-    document.querySelector<HTMLInputElement>("#people")?.focus();
+    document.querySelector<HTMLElement>("#criteria-heading")!.focus();
   });
 </script>
