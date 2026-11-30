@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { parseCriteria } from "../src/lib/meal-proposals.ts";
-import { generateProposals } from "../src/lib/openrouter.ts";
+import { generateProposals, generateRecipe } from "../src/lib/openrouter.ts";
 
 const form = new FormData();
 form.append("people", "5");
@@ -75,4 +75,56 @@ void test("timeout aborts the provider request", async () => {
   await assert.rejects(generateProposals(criteria, { ...config, fetch, timeoutMs: 5 }), {
     message: "Service unavailable",
   });
+});
+
+void test("recipe provider sends strict schema and validates response and errors", async () => {
+  const recipe = { ingredients: [{ name: " Ryż ", quantity: "2", unit: "szklanki" }], steps: [" Ugotuj "] };
+  /** @type {typeof globalThis.fetch} */
+  const fetch = (_url, init) => {
+    if (typeof init?.body !== "string") throw new Error("Expected a JSON request");
+    /** @type {unknown} */
+    const parsed = JSON.parse(init.body);
+    const body =
+      /** @type {{ response_format: { json_schema: { strict: boolean, schema: { properties: { ingredients: { maxItems: number } } } } }, messages: { content: string }[] }} */ (
+        parsed
+      );
+    assert.equal(body.response_format.json_schema.strict, true);
+    assert.equal(body.response_format.json_schema.schema.properties.ingredients.maxItems, 40);
+    assert.deepEqual(JSON.parse(body.messages[1].content), { name: "Obiad", criteria });
+    return Promise.resolve(reply(JSON.stringify(recipe)));
+  };
+  assert.deepEqual(await generateRecipe("Obiad", criteria, { ...config, fetch }), {
+    ingredients: [{ name: "Ryż", quantity: "2", unit: "szklanki" }],
+    steps: ["Ugotuj"],
+  });
+  for (const fetch of [
+    () => Promise.resolve(new Response("secret", { status: 500 })),
+    () => Promise.resolve(reply("not json")),
+    () => Promise.resolve(reply(JSON.stringify(recipe), "length")),
+    () => Promise.resolve(reply('{"ingredients":[],"steps":[]}')),
+    () =>
+      Promise.resolve(
+        new Response(
+          JSON.stringify({ choices: [{ finish_reason: "stop", message: { content: "{}", refusal: "no" } }] }),
+        ),
+      ),
+    () => Promise.reject(new Error("network")),
+  ])
+    await assert.rejects(generateRecipe("Obiad", criteria, { ...config, fetch }), { message: "Service unavailable" });
+  await assert.rejects(generateRecipe("Obiad", criteria, { ...config, apiKey: "" }), {
+    message: "Service unavailable",
+  });
+  await assert.rejects(
+    generateRecipe("Obiad", criteria, {
+      ...config,
+      timeoutMs: 5,
+      fetch: (_url, init) =>
+        new Promise((_resolve, reject) => {
+          init?.signal?.addEventListener("abort", () => {
+            reject(new Error("timeout"));
+          });
+        }),
+    }),
+    { message: "Service unavailable" },
+  );
 });

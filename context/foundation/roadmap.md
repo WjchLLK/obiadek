@@ -3,7 +3,7 @@ project: Obiadek
 version: 1
 status: draft
 created: 2026-11-22
-updated: 2026-11-28
+updated: 2026-11-30
 prd_version: 1
 main_goal: low-complexity
 top_blocker: capacity
@@ -40,7 +40,7 @@ Gwiazda przewodnia to najmniejszy wynik obejmujący cały fragment doświadczeni
 | ID | Change ID | Outcome (użytkownik może…) | Prerequisites | PRD refs | Status |
 | --- | --- | --- | --- | --- | --- |
 | S-01 | shared-family-access | Zalogować się do wspólnego konta i uzyskać dostęp do wspólnych danych. | — | FR-001 | done |
-| S-02 | matching-meal-proposals | Podać kryteria i otrzymać pasujące propozycje albo informację o ich braku. | S-01 | US-01, FR-002, FR-003, FR-004 | in-progress |
+| S-02 | matching-meal-proposals | Podać kryteria i otrzymać pasujące propozycje albo informację o ich braku. | S-01 | US-01, FR-002, FR-003, FR-004 | done |
 | S-03 | choose-meal-recipe | Wybrać propozycję i odczytać przepis oraz składniki. | S-02 | US-01, FR-005 | proposed |
 | S-04 | share-shopping-list | Wybrać brakujące składniki, utworzyć listę i skopiować ją lub udostępnić jako tekst. | S-03 | US-01, FR-006, FR-007 | proposed |
 
@@ -84,7 +84,7 @@ Brak osobnych elementów przygotowawczych: minimalne dane, dostęp i ścieżki w
 - **Unknowns:**
   - Skąd pochodzą sprawdzone dane potraw i szacunki kosztów? — Owner: team. Block: no.
 - **Risk:** Brak danych domenowych może ograniczyć jakość dopasowań; należy zachować reguły łączenia kryteriów i zaokrąglania kosztu z PRD.
-- **Status:** in-progress
+- **Status:** done
 
 ### S-03: Wybór potrawy i odczyt przepisu
 
@@ -138,3 +138,4 @@ Brak pytań przekrojowych zgłoszonych jako otwarte w PRD.
 ## Done
 
 - **S-01: Użytkownik może zalogować się loginem i hasłem do wspólnego konta i uzyskać dostęp do wspólnych danych.** — Archived 2026-11-25 → `context/archive/2026-11-24-shared-family-access/`. Lesson: —.
+- **S-02: Użytkownik może podać liczbę osób i opcjonalne kryteria oraz otrzymać do trzech pasujących propozycji z kosztem i czasem albo informację o braku wyników i powrót do kryteriów.** — Archived 2026-11-30 → `context/archive/2026-11-28-matching-meal-proposals/`. Lesson: —.
