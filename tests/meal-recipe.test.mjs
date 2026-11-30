@@ -12,6 +12,7 @@ const form = () => {
   f.append("people", "5");
   return f;
 };
+/** @param {FormData} f */
 const request = (f, origin = "https://example.test") =>
   new Request("https://example.test/api/meal-recipe", { method: "POST", headers: { origin }, body: f });
 
@@ -42,11 +43,11 @@ void test("name and criteria validate cardinality and boundaries", () => {
 });
 
 void test("recipe validates every text and list boundary and rejects extra fields", () => {
-  for (const [field, max] of [
+  for (const [field, max] of /** @type {Array<["name" | "quantity" | "unit", number]>} */ ([
     ["name", 120],
     ["quantity", 40],
     ["unit", 40],
-  ]) {
+  ])) {
     assert.equal(recipeSchema.properties.ingredients.items.properties[field].maxLength, max);
     for (const length of [1, max]) {
       const c = content();
@@ -70,20 +71,22 @@ void test("recipe validates every text and list boundary and rejects extra field
     c.steps = [s];
     assert.throws(() => validateRecipeContent(c));
   }
-  for (const [field, max, value] of [
+  for (const [
+    field,
+    max,
+    value,
+  ] of /** @type {Array<["ingredients" | "steps", number, ReturnType<typeof ingredient> | string]>} */ ([
     ["ingredients", 40, ingredient()],
     ["steps", 30, "step"],
-  ]) {
+  ])) {
     assert.equal(recipeSchema.properties[field].minItems, 1);
     assert.equal(recipeSchema.properties[field].maxItems, max);
     for (const length of [1, max]) {
-      const c = content();
-      c[field] = Array.from({ length }, () => value);
+      const c = { ...content(), [field]: Array.from({ length }, () => value) };
       assert.equal(validateRecipeContent(c)[field].length, length);
     }
     for (const length of [0, max + 1]) {
-      const c = content();
-      c[field] = Array.from({ length }, () => value);
+      const c = { ...content(), [field]: Array.from({ length }, () => value) };
       assert.throws(() => validateRecipeContent(c));
     }
   }
@@ -94,6 +97,7 @@ void test("recipe validates every text and list boundary and rejects extra field
 
 void test("request enforces authorization, origin, validation and binds identity to request", async () => {
   let calls = 0;
+  /** @type {Parameters<typeof handleMealRecipeRequest>[2]} */
   const generate = (name, criteria) => {
     calls++;
     assert.equal(name, "Obiad");

@@ -79,8 +79,15 @@ void test("timeout aborts the provider request", async () => {
 
 void test("recipe provider sends strict schema and validates response and errors", async () => {
   const recipe = { ingredients: [{ name: " Ryż ", quantity: "2", unit: "szklanki" }], steps: [" Ugotuj "] };
+  /** @type {typeof globalThis.fetch} */
   const fetch = (_url, init) => {
-    const body = JSON.parse(init.body);
+    if (typeof init?.body !== "string") throw new Error("Expected a JSON request");
+    /** @type {unknown} */
+    const parsed = JSON.parse(init.body);
+    const body =
+      /** @type {{ response_format: { json_schema: { strict: boolean, schema: { properties: { ingredients: { maxItems: number } } } } }, messages: { content: string }[] }} */ (
+        parsed
+      );
     assert.equal(body.response_format.json_schema.strict, true);
     assert.equal(body.response_format.json_schema.schema.properties.ingredients.maxItems, 40);
     assert.deepEqual(JSON.parse(body.messages[1].content), { name: "Obiad", criteria });
@@ -112,7 +119,11 @@ void test("recipe provider sends strict schema and validates response and errors
       ...config,
       timeoutMs: 5,
       fetch: (_url, init) =>
-        new Promise((_resolve, reject) => init.signal.addEventListener("abort", () => reject(new Error("timeout")))),
+        new Promise((_resolve, reject) => {
+          init?.signal?.addEventListener("abort", () => {
+            reject(new Error("timeout"));
+          });
+        }),
     }),
     { message: "Service unavailable" },
   );
