@@ -1,10 +1,10 @@
 ---
 change_id: matching-meal-proposals
 title: Matching meal proposals
-status: impl_reviewed
+status: archived
 created: 2026-11-28
-updated: 2026-11-28
-archived_at: null
+updated: 2026-11-30
+archived_at: 2026-11-30T19:41:59Z
 ---
 
 ## Notes
