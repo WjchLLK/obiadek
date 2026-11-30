@@ -257,6 +257,7 @@ const multiple = [
       field.disabled = true;
     });
     submit.disabled = true;
+    previousResults.disabled = true;
     message.textContent = "Szukamy propozycji…";
     try {
       const response = await fetch("/api/meal-proposals", { method: "POST", body: criteria });
@@ -311,6 +312,7 @@ const multiple = [
         field.disabled = false;
       });
       submit.disabled = sessionExpired;
+      previousResults.disabled = false;
     }
   });
   form.addEventListener("input", updatePreviousResults);
@@ -344,8 +346,9 @@ const multiple = [
       results.hidden = false;
       heading.focus();
     } catch {
-      recipeStatus.textContent = "Nie udało się sprawdzić sesji. Sprawdź połączenie i spróbuj ponownie.";
-      if (request) retry.hidden = false;
+      recipe.hidden = true;
+      results.hidden = false;
+      heading.focus();
     } finally {
       backToResults.disabled = false;
       retry.disabled = false;
