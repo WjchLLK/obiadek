@@ -77,6 +77,11 @@ const scriptsConfig = defineConfig({
   rules: { "no-console": "off" },
 });
 
+const testsConfig = defineConfig({
+  files: ["tests/**/*.mjs"],
+  languageOptions: { globals: { structuredClone: "readonly" } },
+});
+
 export default defineConfig(
   includeIgnoreFile(gitignorePath),
   { ignores: [".agents/**", ".claude/**"] },
@@ -86,5 +91,6 @@ export default defineConfig(
   eslintPluginAstro.configs["flat/jsx-a11y-recommended"],
   astroConfig,
   scriptsConfig,
+  testsConfig,
   eslintPluginPrettier,
 );
