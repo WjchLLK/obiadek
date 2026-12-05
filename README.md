@@ -158,10 +158,17 @@ The provider estimates total cost and preparation time; neither is guaranteed to
 generate a recipe for the requested number of people. AI-generated recipes are not independently verified; check their
 content before use. Returning to proposals or criteria preserves the current selections until the page is refreshed.
 
-Run the deterministic tests with `node --test tests/meal-recipe.test.mjs tests/openrouter.test.mjs tests/meal-proposals.test.mjs`.
+Select missing ingredients in the recipe and create a shopping list. Copy the full text or, where supported, use the
+device's share menu. The list is not saved: returning to proposals, starting a new search, or refreshing clears it.
+Clipboard and system sharing require HTTPS (or localhost) and browser support; if clipboard access is denied, select
+and copy the displayed text manually. Sharing transfers text to the system menu, not a guarantee of delivery.
+
+Run the deterministic tests with `node --test tests/shopping-list.test.mjs tests/meal-recipe.test.mjs tests/openrouter.test.mjs tests/meal-proposals.test.mjs`.
 For a manual smoke test, sign in on a local instance configured with a real OpenRouter key, submit criteria on
-`/dashboard`, select a proposal and check the recipe and return flow. Test empty and error responses with a controlled
-provider response; never use production secrets in CI.
+`/dashboard`, select a proposal and check the recipe, shopping list and return flow. Test empty and error responses and
+device API success, denial and cancellation with controlled responses; never use production secrets in CI. Controlled
+tests do not prove that the system menu works: also test on Android 15+ over HTTPS, paste the copied list into another
+app and share it with a real recipient, then cancel the share menu and verify that the list remains available.
 
 ## Deployment
 

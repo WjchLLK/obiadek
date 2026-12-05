@@ -3,7 +3,7 @@ project: Obiadek
 version: 1
 status: draft
 created: 2026-11-22
-updated: 2026-11-30
+updated: 2026-12-05
 prd_version: 1
 main_goal: low-complexity
 top_blocker: capacity
@@ -41,8 +41,8 @@ Gwiazda przewodnia to najmniejszy wynik obejmujący cały fragment doświadczeni
 | --- | --- | --- | --- | --- | --- |
 | S-01 | shared-family-access | Zalogować się do wspólnego konta i uzyskać dostęp do wspólnych danych. | — | FR-001 | done |
 | S-02 | matching-meal-proposals | Podać kryteria i otrzymać pasujące propozycje albo informację o ich braku. | S-01 | US-01, FR-002, FR-003, FR-004 | done |
-| S-03 | choose-meal-recipe | Wybrać propozycję i odczytać przepis oraz składniki. | S-02 | US-01, FR-005 | proposed |
-| S-04 | share-shopping-list | Wybrać brakujące składniki, utworzyć listę i skopiować ją lub udostępnić jako tekst. | S-03 | US-01, FR-006, FR-007 | proposed |
+| S-03 | choose-meal-recipe | Wybrać propozycję i odczytać przepis oraz składniki. | S-02 | US-01, FR-005 | done |
+| S-04 | share-shopping-list | Wybrać brakujące składniki, utworzyć listę i skopiować ją lub udostępnić jako tekst. | S-03 | US-01, FR-006, FR-007 | done |
 
 ## Baseline
 
@@ -97,7 +97,7 @@ Brak osobnych elementów przygotowawczych: minimalne dane, dostęp i ścieżki w
 - **Unknowns:**
   - Jak pozyskać i sprawdzić kompletne przepisy oraz składniki dla proponowanych potraw? — Owner: team. Block: no.
 - **Risk:** Propozycje bez wiarygodnych przepisów nie realizują podstawowego przepływu rodziny.
-- **Status:** proposed
+- **Status:** done
 
 ### S-04: Lista brakujących zakupów
 
@@ -109,7 +109,7 @@ Brak osobnych elementów przygotowawczych: minimalne dane, dostęp i ścieżki w
 - **Blockers:** —
 - **Unknowns:** —
 - **Risk:** Udostępnianie zależy od możliwości urządzenia; kopiowanie pozostaje potrzebną ścieżką przekazania tekstu.
-- **Status:** proposed
+- **Status:** done
 
 ## Backlog Handoff
 
@@ -139,3 +139,5 @@ Brak pytań przekrojowych zgłoszonych jako otwarte w PRD.
 
 - **S-01: Użytkownik może zalogować się loginem i hasłem do wspólnego konta i uzyskać dostęp do wspólnych danych.** — Archived 2026-11-25 → `context/archive/2026-11-24-shared-family-access/`. Lesson: —.
 - **S-02: Użytkownik może podać liczbę osób i opcjonalne kryteria oraz otrzymać do trzech pasujących propozycji z kosztem i czasem albo informację o braku wyników i powrót do kryteriów.** — Archived 2026-11-30 → `context/archive/2026-11-28-matching-meal-proposals/`. Lesson: —.
+- **S-03: Użytkownik może wybrać zaproponowaną potrawę i odczytać jej przepis oraz składniki na telefonie.** — Archived 2026-11-30 → `context/archive/2026-11-30-choose-meal-recipe/`. Lesson: —.
+- **S-04: Użytkownik może wygodnie zaznaczyć brakujące składniki, utworzyć czytelną listę oraz skopiować ją lub udostępnić jako tekst z telefonu.** — Archived 2026-12-05 → `context/archive/2026-12-05-share-shopping-list/`. Lesson: —.

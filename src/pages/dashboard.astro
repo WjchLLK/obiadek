@@ -116,7 +116,18 @@ const multiple = [
           <p id="recipe-people" class="mb-2"></p>
           <p class="mb-4 text-sm text-slate-600">Przepis wygenerowany przez AI — sprawdź jego treść</p>
           <h3 class="mb-2 text-xl font-semibold">Składniki</h3>
-          <ul id="ingredients" class="mb-6 list-inside list-disc space-y-2"></ul>
+          <ul id="ingredients" class="mb-6 space-y-2"></ul>
+          <p id="shopping-instruction" class="mt-6 text-slate-600">
+            Zaznacz brakujące składniki, aby utworzyć listę zakupów.
+          </p>
+          <button
+            id="create-shopping-list"
+            type="button"
+            disabled
+            class="mt-3 min-h-11 rounded-lg bg-emerald-800 px-4 font-semibold text-white disabled:opacity-60"
+          >
+            Utwórz listę zakupów
+          </button>
           <h3 class="mb-2 text-xl font-semibold">Przygotowanie</h3>
           <ol id="steps" class="list-inside list-decimal space-y-3"></ol>
         </div>
@@ -136,6 +147,45 @@ const multiple = [
           Wróć do propozycji
         </button>
       </section>
+      <section id="shopping-list" hidden aria-labelledby="shopping-list-heading">
+        <h2 id="shopping-list-heading" tabindex="-1" class="mb-4 text-2xl font-bold">
+          Lista zakupów
+        </h2>
+        <label for="shopping-list-text" class="mb-2 block font-semibold">
+          Tekst listy zakupów
+        </label>
+        <textarea
+          id="shopping-list-text"
+          readonly
+          rows="12"
+          class="w-full rounded-lg border border-slate-400 bg-white p-3 [overflow-wrap:anywhere]"
+        ></textarea>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <button
+            id="copy-shopping-list"
+            type="button"
+            class="min-h-11 rounded-lg bg-emerald-800 px-4 font-semibold text-white disabled:opacity-60"
+          >
+            Kopiuj listę
+          </button>
+          <button
+            id="share-shopping-list"
+            type="button"
+            hidden
+            class="min-h-11 rounded-lg border border-slate-400 px-4 font-semibold disabled:opacity-60"
+          >
+            Udostępnij
+          </button>
+        </div>
+        <p id="shopping-status" role="status" aria-live="polite" class="mt-3 text-slate-700"></p>
+        <button
+          id="back-to-recipe"
+          type="button"
+          class="mt-6 min-h-11 rounded-lg border border-slate-400 px-4 font-semibold hover:bg-slate-100"
+        >
+          Wróć do przepisu
+        </button>
+      </section>
     </div>
     <section id="session-expired" hidden aria-labelledby="session-heading" class="my-4">
       <h1 id="session-heading" tabindex="-1" class="mb-4 text-3xl font-bold">
@@ -153,6 +203,7 @@ const multiple = [
 </Layout>
 
 <script>
+  import { formatIngredient, formatShoppingList } from "@/lib/shopping-list";
   import type { Recipe } from "@/lib/meal-recipe";
 
   const form = document.querySelector<HTMLFormElement>("#criteria-form")!;
@@ -171,6 +222,14 @@ const multiple = [
   const ingredients = document.querySelector<HTMLUListElement>("#ingredients")!;
   const steps = document.querySelector<HTMLOListElement>("#steps")!;
   const retry = document.querySelector<HTMLButtonElement>("#retry-recipe")!;
+  const shoppingList = document.querySelector<HTMLElement>("#shopping-list")!;
+  const shoppingHeading = document.querySelector<HTMLElement>("#shopping-list-heading")!;
+  const shoppingText = document.querySelector<HTMLTextAreaElement>("#shopping-list-text")!;
+  const copyShoppingList = document.querySelector<HTMLButtonElement>("#copy-shopping-list")!;
+  const shareShoppingList = document.querySelector<HTMLButtonElement>("#share-shopping-list")!;
+  const shoppingStatus = document.querySelector<HTMLElement>("#shopping-status")!;
+  const createShoppingList = document.querySelector<HTMLButtonElement>("#create-shopping-list")!;
+  const backToRecipe = document.querySelector<HTMLButtonElement>("#back-to-recipe")!;
   const backToResults = document.querySelector<HTMLButtonElement>("#back-to-results")!;
   const previousResults = document.querySelector<HTMLButtonElement>("#previous-results")!;
   const sessionNotice = document.querySelector<HTMLElement>("#session-expired")!;
@@ -180,6 +239,32 @@ const multiple = [
   let savedCriteria: FormData | null = null;
   let selectedName = "";
   let activeRequest: AbortController | null = null;
+  let currentRecipe: Recipe | null = null;
+  const selectedIngredients = new Set<number>();
+  let shoppingOperation = 0;
+  let shoppingPending = false;
+  shareShoppingList.hidden = typeof navigator.share !== "function";
+
+  function resetShoppingOperation() {
+    shoppingOperation++;
+    shoppingPending = false;
+    copyShoppingList.disabled = false;
+    shareShoppingList.disabled = false;
+    shoppingStatus.textContent = "";
+  }
+
+  function clearShoppingState() {
+    resetShoppingOperation();
+    currentRecipe = null;
+    selectedIngredients.clear();
+    shoppingText.value = "";
+    shoppingList.hidden = true;
+    createShoppingList.disabled = true;
+    ingredients.replaceChildren();
+    steps.replaceChildren();
+    recipePeople.textContent = "";
+    recipeContent.hidden = true;
+  }
   let sessionExpired = false;
 
   function updatePreviousResults() {
@@ -189,6 +274,7 @@ const multiple = [
   }
 
   function expireSession() {
+    clearShoppingState();
     sessionExpired = true;
     sessionNotice.hidden = false;
     mealFlow.hidden = true;
@@ -198,6 +284,7 @@ const multiple = [
 
   async function loadRecipe() {
     if (!savedCriteria || activeRequest) return;
+    clearShoppingState();
     const request = new AbortController();
     activeRequest = request;
     const data = new FormData();
@@ -222,12 +309,28 @@ const multiple = [
       }
       const result: { recipe: Recipe } = await response.json();
       if (activeRequest !== request) return;
+      currentRecipe = result.recipe;
       recipeHeading.textContent = result.recipe.name;
       recipePeople.textContent = `Liczba osób: ${result.recipe.people}`;
       ingredients.replaceChildren(
-        ...result.recipe.ingredients.map((ingredient) => {
+        ...result.recipe.ingredients.map((ingredient, index) => {
           const item = document.createElement("li");
-          item.textContent = `${ingredient.name} — ${ingredient.quantity} ${ingredient.unit}`;
+          const label = document.createElement("label");
+          label.className =
+            "flex min-h-11 items-center gap-3 rounded-lg border border-slate-300 px-3 [overflow-wrap:anywhere]";
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.className = "size-5 shrink-0 accent-emerald-700";
+          checkbox.addEventListener("change", () => {
+            if (checkbox.checked) selectedIngredients.add(index);
+            else selectedIngredients.delete(index);
+            createShoppingList.disabled = selectedIngredients.size === 0;
+          });
+          const text = document.createElement("span");
+          text.className = "min-w-0";
+          text.textContent = formatIngredient(ingredient);
+          label.append(checkbox, text);
+          item.append(label);
           return item;
         }),
       );
@@ -252,6 +355,7 @@ const multiple = [
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (sessionExpired) return;
+    clearShoppingState();
     const criteria = new FormData(form);
     criteriaFields.forEach((field) => {
       field.disabled = true;
@@ -328,10 +432,75 @@ const multiple = [
   retry.addEventListener("click", () => {
     void loadRecipe();
   });
+  createShoppingList.addEventListener("click", () => {
+    if (!currentRecipe || selectedIngredients.size === 0) return;
+    resetShoppingOperation();
+    shoppingText.value = formatShoppingList(currentRecipe, selectedIngredients);
+    recipe.hidden = true;
+    shoppingList.hidden = false;
+    shoppingHeading.focus();
+  });
+  backToRecipe.addEventListener("click", () => {
+    resetShoppingOperation();
+    shoppingList.hidden = true;
+    recipe.hidden = false;
+    recipeHeading.focus();
+  });
+  copyShoppingList.addEventListener("click", async () => {
+    if (shoppingList.hidden || !shoppingText.value || shoppingPending) return;
+    const operation = ++shoppingOperation;
+    shoppingPending = true;
+    copyShoppingList.disabled = true;
+    shareShoppingList.disabled = true;
+    shoppingStatus.textContent = "";
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(shoppingText.value);
+      if (operation === shoppingOperation) shoppingStatus.textContent = "Skopiowano listę";
+    } catch {
+      if (operation === shoppingOperation) {
+        shoppingStatus.textContent = "Nie udało się skopiować automatycznie. Zaznacz tekst listy i skopiuj go ręcznie";
+        shoppingText.focus();
+        shoppingText.select();
+      }
+    } finally {
+      if (operation === shoppingOperation) {
+        shoppingPending = false;
+        copyShoppingList.disabled = false;
+        shareShoppingList.disabled = false;
+      }
+    }
+  });
+  shareShoppingList.addEventListener("click", async () => {
+    if (shoppingList.hidden || !shoppingText.value || shoppingPending || typeof navigator.share !== "function") return;
+    const operation = ++shoppingOperation;
+    shoppingPending = true;
+    copyShoppingList.disabled = true;
+    shareShoppingList.disabled = true;
+    shoppingStatus.textContent = "";
+    try {
+      await navigator.share({ text: shoppingText.value });
+      if (operation === shoppingOperation) shoppingStatus.textContent = "Przekazano listę do udostępnienia";
+    } catch (error) {
+      if (operation === shoppingOperation) {
+        shoppingStatus.textContent =
+          error instanceof DOMException && error.name === "AbortError"
+            ? "Udostępnianie anulowano lub niedostępne"
+            : "Nie udało się udostępnić listy. Możesz ją skopiować";
+      }
+    } finally {
+      if (operation === shoppingOperation) {
+        shoppingPending = false;
+        copyShoppingList.disabled = false;
+        shareShoppingList.disabled = false;
+      }
+    }
+  });
   backToResults.addEventListener("click", async () => {
     const request = activeRequest;
     activeRequest = null;
     request?.abort();
+    clearShoppingState();
     backToResults.disabled = true;
     retry.disabled = true;
     if (request) recipeStatus.textContent = "Sprawdzamy sesję…";
