@@ -45,7 +45,7 @@ Gwiazda przewodnia to najmniejszy rezultat obejmujący rzeczywiste doświadczeni
 
 ## Baseline
 
-Punkt bazowy zbadany w kodzie i potwierdzony przez użytkownika; wcześniejsze wdrożenie jest udokumentowane, ale nie sprawdzono bieżącego stanu usługi.
+Punkt bazowy zbadany przed rozpoczęciem M-2 i potwierdzony przez użytkownika; wcześniejsze wdrożenie jest udokumentowane, ale nie sprawdzono bieżącego stanu usługi. Opis poniżej zachowuje stan początkowy, nie bieżący stan implementacji.
 
 - **Frontend: present** — istnieje przepływ kryteria → propozycje → przepis → lista zakupów z powrotami; kryteria są na jednym ekranie, oczekiwanie sygnalizuje tekst, a w zbadanym przepływie nie znaleziono dźwięku (`src/pages/dashboard.astro`).
 - **Backend / API: present** — istnieją chronione operacje propozycji i przepisu (`src/pages/api/meal-proposals.ts`, `src/pages/api/meal-recipe.ts`).
@@ -53,6 +53,8 @@ Punkt bazowy zbadany w kodzie i potwierdzony przez użytkownika; wcześniejsze w
 - **Auth: present** — istnieją sesje, logowanie i ochrona panelu (`src/lib/supabase.ts`, `src/middleware.ts`).
 - **Deploy / infra: present** — istnieje konfiguracja oraz zapis wcześniejszego wdrożenia; nie jest to potwierdzenie obecnego stanu usługi (`wrangler.jsonc`, `context/changes/deployment/deploy-plan.md`).
 - **Observability: partial** — istnieje podstawowa konfiguracja obserwowalności; nie potwierdzono monitorowania funkcji produktu (`wrangler.jsonc`).
+
+Po ustaleniu punktu bazowego zaimplementowano krokowy wybór kryteriów w ramach S-02. Zmiana pozostaje w toku: ustalenie przeglądu dotyczące testu integracyjnego nie zostało jeszcze rozstrzygnięte.
 
 ## Foundations
 
@@ -101,9 +103,9 @@ Brak osobnych elementów przygotowawczych. Istniejący przepływ pozwala wprowad
 
 | Roadmap ID | Change ID | Suggested issue title | Ready for `/10x-plan` | Notes |
 | --- | --- | --- | --- | --- |
-| S-01 | consistent-meal-flow | Spójny przepływ od startu do listy zakupów | yes | Pierwszy rezultat do oceny przez rodzinę. |
-| S-02 | guided-meal-criteria | Wybór kryteriów krok po kroku | no | Po S-01. |
-| S-03 | clear-generation-wait | Czytelne oczekiwanie na wynik | no | Po S-01; równolegle z S-02. |
+| S-01 | consistent-meal-flow | Spójny przepływ od startu do listy zakupów | no | Zmiana ukończona i zarchiwizowana. |
+| S-02 | guided-meal-criteria | Wybór kryteriów krok po kroku | no | Plan wdrożony; przegląd pozostaje do rozstrzygnięcia. |
+| S-03 | clear-generation-wait | Czytelne oczekiwanie na wynik | yes | S-01 ukończone; można planować równolegle z S-02. |
 
 ## Open Roadmap Questions
 

@@ -21,4 +21,8 @@ hints:
 
 ## Why this stack
 
-Obiadek to mała aplikacja webowa z pięciotygodniowym budżetem czasu i wymaganiem wspólnego konta. Wybrany standardowy starter łączy TypeScript, Astro i React z Supabase zapewniającym bazę danych i uwierzytelnianie. Wdrożenie wybrano na Cloudflare Pages, a CI/CD na GitHub Actions z automatycznym wdrażaniem po scaleniu. Obsługę logowania loginem i hasłem należy dopasować do wymagań PRD; pewność tworzenia szkieletu to first-class.
+Obiadek to mała aplikacja webowa z pięciotygodniowym budżetem czasu i wymaganiem wspólnego konta. Wybrany standardowy starter łączy TypeScript, Astro i React z Supabase zapewniającym bazę danych i uwierzytelnianie. Pierwotny handoff zakładał Cloudflare Pages i automatyczne wdrażanie po scaleniu. Obsługę logowania loginem i hasłem należało dopasować do wymagań PRD; pewność tworzenia szkieletu to first-class.
+
+## Aktualny stan
+
+Pola `hints` powyżej zachowują historyczne założenia bootstrapu, a nie bieżącą konfigurację aplikacji. Projekt korzysta z Cloudflare Workers, uwierzytelniania Supabase i OpenRouter do generowania propozycji oraz przepisów. GitHub Actions wykonuje kontrole CI, ale nie wdraża aplikacji automatycznie po scaleniu. Aktualne decyzje i procedury wdrożenia opisuje `context/foundation/infrastructure.md` oraz `README.md`.

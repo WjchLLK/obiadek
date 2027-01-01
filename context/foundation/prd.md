@@ -88,7 +88,7 @@ Budżet zmiany interfejsu: dwa tygodnie po pięć godzin; brak twardego terminu.
 ### Spójny interfejs i oczekiwanie
 
 - Interfejs jest ujednolicony od strony startowej przez wybór kryteriów, propozycje i przepis po listę zakupów.
-- Formularz wyboru kryteriów prowadzi krok po kroku, z ikonami i nazwami. Użytkownik może pominąć kroki, wrócić do wcześniejszych wyborów i szybko przejść do propozycji bez wybierania opcjonalnych kryteriów.
+- Formularz wyboru kryteriów prowadzi krok po kroku, z ikonami i nazwami. Użytkownik może pominąć kroki, wrócić do wcześniejszych wyborów i szybko przejść do propozycji bez wybierania opcjonalnych kryteriów. „Pomiń” czyści wybór bieżącej kategorii, a „Zacznij od nowa” czyści kryteria i przywraca domyślną liczbę osób.
 - Podczas oczekiwania na propozycje i generowanie przepisu użytkownik widzi komunikat oraz animację.
 - Po zakończeniu oczekiwania może zabrzmieć dźwięk. Jest domyślnie włączony i można go wyłączyć na czas bieżącego korzystania; ustawienie nie musi przetrwać odświeżenia. Brak dźwięku nie blokuje odbioru widocznego wyniku.
 
