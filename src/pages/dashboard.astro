@@ -21,11 +21,22 @@ const multiple = [
         <a href="/dashboard" class="brand">
           Obiadek
         </a>
-        <form id="signout" method="POST" action="/api/auth/signout">
-          <button class="min-h-11 rounded-lg border border-slate-400 px-4 text-sm font-semibold hover:bg-slate-100">
-            Wyloguj
+        <div class="dashboard-header-actions">
+          <button
+            id="sound-toggle"
+            type="button"
+            aria-label="Dźwięk zakończenia"
+            aria-pressed="true"
+            class="min-h-11 px-4 text-sm font-semibold"
+          >
+            Dźwięk zakończenia: włączony
           </button>
-        </form>
+          <form id="signout" method="POST" action="/api/auth/signout">
+            <button class="min-h-11 rounded-lg border border-slate-400 px-4 text-sm font-semibold hover:bg-slate-100">
+              Wyloguj
+            </button>
+          </form>
+        </div>
       </header>
     </div>
     <div id="meal-flow">
@@ -161,7 +172,27 @@ const multiple = [
           Wróć do poprzednich propozycji
         </button>
       </form>
-      <p id="message" role="status" aria-live="polite" class="my-5 text-slate-700"></p>
+      <div id="proposal-feedback">
+        <p id="message" role="status" aria-live="polite" class="my-5 text-slate-700"></p>
+        <div id="proposal-wait" class="generation-wait" hidden>
+          <svg aria-hidden="true" class="generation-pot" viewBox="0 0 96 96">
+            <g class="generation-steam" fill="#e1a95f">
+              <circle cx="34" cy="27" r="5" />
+              <circle cx="48" cy="18" r="7" />
+              <circle cx="62" cy="27" r="5" />
+            </g>
+            <ellipse cx="48" cy="83" rx="34" ry="5" fill="#e1c59a" />
+            <path d="M20 49H10v11h10M76 49h10v11H76" fill="none" stroke="#31593a" stroke-width="6" />
+            <path d="M18 44h60v15c0 16-9 23-25 23H43C27 82 18 75 18 59Z" fill="#3e6b48" />
+            <path d="M24 50h48v9c0 12-6 17-19 17H43c-13 0-19-5-19-17Z" fill="#679168" />
+            <path d="M14 40h68v7H14z" fill="#31593a" />
+            <path d="M22 39c3-10 12-15 26-15s23 5 26 15Z" fill="#c93b2b" />
+            <path d="M42 25v-4h12v4" fill="#8f291f" />
+            <path d="M30 37c4-5 9-7 15-7" fill="none" stroke="#f4ab87" stroke-width="3" stroke-linecap="round" />
+            <circle cx="48" cy="61" r="5" fill="#f3cf86" />
+          </svg>
+        </div>
+      </div>
       <section id="results" hidden aria-labelledby="results-heading">
         <h2 id="results-heading" tabindex="-1" class="mb-4 text-2xl font-bold">
           Propozycje obiadu
@@ -181,6 +212,24 @@ const multiple = [
           Przepis
         </h2>
         <p id="recipe-status" role="status" aria-live="polite" class="my-4"></p>
+        <div id="recipe-wait" class="generation-wait" hidden>
+          <svg aria-hidden="true" class="generation-pot" viewBox="0 0 96 96">
+            <g class="generation-steam" fill="#e1a95f">
+              <circle cx="34" cy="27" r="5" />
+              <circle cx="48" cy="18" r="7" />
+              <circle cx="62" cy="27" r="5" />
+            </g>
+            <ellipse cx="48" cy="83" rx="34" ry="5" fill="#e1c59a" />
+            <path d="M20 49H10v11h10M76 49h10v11H76" fill="none" stroke="#31593a" stroke-width="6" />
+            <path d="M18 44h60v15c0 16-9 23-25 23H43C27 82 18 75 18 59Z" fill="#3e6b48" />
+            <path d="M24 50h48v9c0 12-6 17-19 17H43c-13 0-19-5-19-17Z" fill="#679168" />
+            <path d="M14 40h68v7H14z" fill="#31593a" />
+            <path d="M22 39c3-10 12-15 26-15s23 5 26 15Z" fill="#c93b2b" />
+            <path d="M42 25v-4h12v4" fill="#8f291f" />
+            <path d="M30 37c4-5 9-7 15-7" fill="none" stroke="#f4ab87" stroke-width="3" stroke-linecap="round" />
+            <circle cx="48" cy="61" r="5" fill="#f3cf86" />
+          </svg>
+        </div>
         <div id="recipe-content" hidden class="[overflow-wrap:anywhere]">
           <p id="recipe-people" class="mb-2"></p>
           <p class="mb-4 text-sm text-slate-600">Przepis wygenerowany przez AI — sprawdź jego treść</p>
@@ -276,11 +325,61 @@ const multiple = [
   import { formatIngredient, formatShoppingList } from "@/lib/shopping-list";
   import type { Recipe } from "@/lib/meal-recipe";
 
+  const soundToggle = document.querySelector<HTMLButtonElement>("#sound-toggle")!;
+  let soundEnabled = true;
+  let audio: AudioContext | null = null;
+
+  soundToggle.addEventListener("click", () => {
+    soundEnabled = !soundEnabled;
+    soundToggle.setAttribute("aria-pressed", String(soundEnabled));
+    soundToggle.textContent = soundEnabled ? "Dźwięk zakończenia: włączony" : "Dźwięk zakończenia: wyłączony";
+  });
+
+  function prepareAudio() {
+    try {
+      if (!window.AudioContext) return;
+      audio ??= new window.AudioContext();
+      if (audio.state === "suspended") void audio.resume().catch(() => {});
+    } catch {
+      // Audio is optional; the request must proceed even if the device rejects it.
+    }
+  }
+
+  function playCompletionSound() {
+    if (!soundEnabled || !audio || audio.state !== "running") return;
+    try {
+      const oscillator = audio.createOscillator();
+      const gain = audio.createGain();
+      const now = audio.currentTime;
+      oscillator.frequency.value = 740;
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+      oscillator.connect(gain);
+      gain.connect(audio.destination);
+      oscillator.start(now);
+      oscillator.stop(now + 0.15);
+    } catch {
+      // A failed signal must not affect the visible result.
+    }
+  }
+
+  window.addEventListener("pagehide", () => {
+    try {
+      if (audio) void audio.close().catch(() => {});
+    } catch {
+      // Closing audio is best-effort too.
+    } finally {
+      audio = null;
+    }
+  });
+
   const form = document.querySelector<HTMLFormElement>("#criteria-form")!;
   const wizard = initCriteriaWizard(form, updatePreviousResults);
   const submit = document.querySelector<HTMLButtonElement>("#submit")!;
   const criteriaFields = form.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input, select");
   const message = document.querySelector<HTMLElement>("#message")!;
+  const proposalWait = document.querySelector<HTMLElement>("#proposal-wait")!;
+  const recipeWait = document.querySelector<HTMLElement>("#recipe-wait")!;
   const results = document.querySelector<HTMLElement>("#results")!;
   const list = document.querySelector<HTMLUListElement>("#proposal-list")!;
   const heading = document.querySelector<HTMLElement>("#results-heading")!;
@@ -355,6 +454,7 @@ const multiple = [
 
   async function loadRecipe() {
     if (!savedCriteria || activeRequest) return;
+    prepareAudio();
     clearShoppingState();
     const request = new AbortController();
     activeRequest = request;
@@ -365,6 +465,7 @@ const multiple = [
     recipeContent.hidden = true;
     retry.hidden = true;
     recipeStatus.textContent = "Przygotowujemy przepis…";
+    recipeWait.hidden = false;
     try {
       const response = await fetch("/api/meal-recipe", { method: "POST", body: data, signal: request.signal });
       if (activeRequest !== request) return;
@@ -414,18 +515,23 @@ const multiple = [
       );
       recipeStatus.textContent = "";
       recipeContent.hidden = false;
+      playCompletionSound();
     } catch {
       if (activeRequest !== request) return;
       recipeStatus.textContent = "Nie udało się przygotować przepisu. Spróbuj ponownie.";
       retry.hidden = false;
     } finally {
-      if (activeRequest === request) activeRequest = null;
+      if (activeRequest === request) {
+        activeRequest = null;
+        recipeWait.hidden = true;
+      }
     }
   }
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (sessionExpired) return;
+    prepareAudio();
     clearShoppingState();
     const criteria = new FormData(form);
     wizard.setPending(true);
@@ -435,6 +541,8 @@ const multiple = [
     submit.disabled = true;
     previousResults.disabled = true;
     message.textContent = "Szukamy propozycji…";
+    proposalWait.hidden = false;
+    document.querySelector<HTMLElement>("#proposal-feedback")!.scrollIntoView({ block: "nearest" });
     try {
       const response = await fetch("/api/meal-proposals", { method: "POST", body: criteria });
       if (!response.ok) {
@@ -481,9 +589,11 @@ const multiple = [
       form.hidden = true;
       results.hidden = false;
       heading.focus();
+      playCompletionSound();
     } catch {
       message.textContent = "Usługa jest teraz niedostępna. Spróbuj ponownie.";
     } finally {
+      proposalWait.hidden = true;
       criteriaFields.forEach((field) => {
         field.disabled = false;
       });
@@ -573,6 +683,7 @@ const multiple = [
     const request = activeRequest;
     activeRequest = null;
     request?.abort();
+    recipeWait.hidden = true;
     clearShoppingState();
     backToResults.disabled = true;
     retry.disabled = true;

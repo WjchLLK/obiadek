@@ -3,7 +3,7 @@ project: Obiadek
 version: 1
 status: draft
 created: 2026-11-22
-updated: 2027-01-01
+updated: 2027-01-02
 prd_version: 1
 main_goal: market-feedback
 top_blocker: capacity
@@ -40,8 +40,8 @@ Gwiazda przewodnia to najmniejszy rezultat obejmujący rzeczywiste doświadczeni
 | ID | Change ID | Outcome (użytkownik może…) | Prerequisites | PRD refs | Status |
 | --- | --- | --- | --- | --- | --- |
 | S-01 | consistent-meal-flow | Przejść od strony startowej do listy zakupów w spójnym, czytelnym interfejsie. | — | US-01, FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-007 | done |
-| S-02 | guided-meal-criteria | Wybrać kryteria krok po kroku albo szybko przejść do propozycji. | S-01 | US-01, FR-002, FR-003, FR-004 | in-progress |
-| S-03 | clear-generation-wait | Rozpoznać oczekiwanie na propozycje i przepis oraz sterować dźwiękiem zakończenia. | S-01 | US-01, FR-003, FR-005 | proposed |
+| S-02 | guided-meal-criteria | Wybrać kryteria krok po kroku albo szybko przejść do propozycji. | S-01 | US-01, FR-002, FR-003, FR-004 | done |
+| S-03 | clear-generation-wait | Rozpoznać oczekiwanie na propozycje i przepis oraz sterować dźwiękiem zakończenia. | S-01 | US-01, FR-003, FR-005 | in-progress |
 
 ## Baseline
 
@@ -54,7 +54,7 @@ Punkt bazowy zbadany przed rozpoczęciem M-2 i potwierdzony przez użytkownika; 
 - **Deploy / infra: present** — istnieje konfiguracja oraz zapis wcześniejszego wdrożenia; nie jest to potwierdzenie obecnego stanu usługi (`wrangler.jsonc`, `context/changes/deployment/deploy-plan.md`).
 - **Observability: partial** — istnieje podstawowa konfiguracja obserwowalności; nie potwierdzono monitorowania funkcji produktu (`wrangler.jsonc`).
 
-Po ustaleniu punktu bazowego zaimplementowano krokowy wybór kryteriów w ramach S-02. Zmiana pozostaje w toku: ustalenie przeglądu dotyczące testu integracyjnego nie zostało jeszcze rozstrzygnięte.
+Po ustaleniu punktu bazowego ukończono i zarchiwizowano S-01 oraz S-02. S-03 zaimplementowano i poddano przeglądowi; poprawki po przeglądzie zostały wprowadzone, a sama zmiana pozostaje aktywna do czasu archiwizacji.
 
 ## Foundations
 
@@ -85,7 +85,7 @@ Brak osobnych elementów przygotowawczych. Istniejący przepływ pozwala wprowad
 - **Blockers:** —
 - **Unknowns:** —
 - **Risk:** Uproszczona nawigacja nie może zmienić zasad wyboru ani dopasowania kryteriów.
-- **Status:** in-progress
+- **Status:** done
 
 ### S-03: Czytelne oczekiwanie na wynik
 
@@ -97,15 +97,16 @@ Brak osobnych elementów przygotowawczych. Istniejący przepływ pozwala wprowad
 - **Blockers:** —
 - **Unknowns:** —
 - **Risk:** Informacja o zakończeniu nie może zależeć od tego, czy urządzenie odtworzy dźwięk.
-- **Status:** proposed
+- **Status:** in-progress
+- **Postęp:** Implementacja i triage przeglądu zakończone. Testy automatyczne przeszły; widoczność oczekiwania i sterowanie dźwiękiem sprawdzono w Chrome z emulacją telefonu i kontrolowaną odpowiedzią. Użytkownik potwierdził odsłuch w Chrome. Ta próba nie obejmowała fizycznego Androida. Szczegóły: `context/changes/clear-generation-wait/reviews/impl-review.md`.
 
 ## Backlog Handoff
 
 | Roadmap ID | Change ID | Suggested issue title | Ready for `/10x-plan` | Notes |
 | --- | --- | --- | --- | --- |
 | S-01 | consistent-meal-flow | Spójny przepływ od startu do listy zakupów | no | Zmiana ukończona i zarchiwizowana. |
-| S-02 | guided-meal-criteria | Wybór kryteriów krok po kroku | no | Plan wdrożony; przegląd pozostaje do rozstrzygnięcia. |
-| S-03 | clear-generation-wait | Czytelne oczekiwanie na wynik | yes | S-01 ukończone; można planować równolegle z S-02. |
+| S-02 | guided-meal-criteria | Wybór kryteriów krok po kroku | no | Zmiana ukończona i zarchiwizowana. |
+| S-03 | clear-generation-wait | Czytelne oczekiwanie na wynik | no | Implementacja i przegląd zakończone; zmiana pozostaje aktywna do archiwizacji. |
 
 ## Open Roadmap Questions
 
@@ -128,6 +129,7 @@ Brak osobnych elementów przygotowawczych. Istniejący przepływ pozwala wprowad
 
 ## Done
 
+- **S-02: Użytkownik może wybierać kryteria kolejno, widząc ikony i nazwy, pomijać kroki, wracać do poprzednich wyborów albo szybko uzyskać propozycje bez opcjonalnych kryteriów.** — Archived 2027-01-01 → `context/archive/2027-01-01-guided-meal-criteria/`. Lesson: —.
 - **S-01: Użytkownik może przejść od strony startowej do listy zakupów w spójnym, czytelnym na telefonie interfejsie, zachowując dostęp, kryteria, propozycje, przepis i kopiowanie lub udostępnianie listy.** — Archived 2027-01-01 → `context/archive/2027-01-01-consistent-meal-flow/`. Lesson: —.
 
 Poniższe wpisy dotyczą M-1; identyfikatory wycinków są lokalne dla kamienia milowego.
