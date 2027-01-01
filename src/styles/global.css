@@ -211,6 +211,10 @@ body {
   line-height: 1.15;
 }
 
+.auth-panel h1 {
+  overflow-wrap: anywhere;
+}
+
 .welcome-panel > p:not(.eyebrow),
 .auth-panel > p:not(.eyebrow) {
   margin-bottom: 1.5rem;
@@ -274,6 +278,7 @@ body {
 }
 
 .meal-dashboard #app-header header {
+  flex-wrap: wrap;
   padding: 0.75rem 1rem;
   border: 2px solid #b87a3d;
   background: #faf8f5;
