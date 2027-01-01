@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Obiadek — porównanie stylów</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e8e4de; color: #292b22; font: 16px/1.5 system-ui, sans-serif; }
+    .review { max-width: 720px; margin: auto; padding: 20px 16px 48px; }
+    .review > h1 { font-size: 1.4rem; margin: 0 0 4px; }
+    .intro { margin: 0 0 16px; }
+    fieldset { border: 0; padding: 0; margin: 0 0 18px; }
+    legend { font-weight: 700; margin-bottom: 8px; }
+    .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+    .choices label { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 12px; background: #fff; border: 2px solid #77776d; border-radius: 12px; cursor: pointer; }
+    .choices label:has(input:checked) { border-color: #315e42; background: #e5f0e2; }
+    input { accent-color: #315e42; width: 20px; height: 20px; }
+    .screen { --paper: #fffdf8; --edge: #e6dece; --green: #315e42; --soft: #edf2e8; --radius: 18px; background: #f8f3e8; border: 1px solid #ddd4c4; border-radius: 20px; overflow: hidden; max-width: 420px; margin: auto; }
+    .review:has(#pixel:checked) .screen { --paper: #FAF8F5; --edge: #B87A3D; --green: #3E6B48; --soft: #EBD9B4; --radius: 2px; color: #231F1D; background: #EBD9B4; border: 3px solid #3E6B48; border-radius: 2px; }
+    .appbar { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--edge); background: var(--paper); }
+    .brand { font-size: 1.25rem; font-weight: 800; letter-spacing: -.03em; color: var(--green); }
+    .mark { display: inline-block; width: 12px; height: 12px; margin-right: 7px; background: #d7784d; border-radius: 50%; }
+    .review:has(#pixel:checked) .mark { background: #C93B2B; border-radius: 0; box-shadow: 4px 0 #C93B2B, 0 4px #C93B2B; width: 8px; height: 8px; margin-right: 11px; }
+    .account { color: #435948; font-size: .9rem; }
+    .content { padding: 20px 16px 24px; }
+    .panel { margin-bottom: 16px; padding: 20px 16px; background: var(--paper); border: 1px solid var(--edge); border-radius: var(--radius); }
+    .review:has(#pixel:checked) .panel { border: 2px solid var(--edge); box-shadow: 4px 4px 0 #B87A3D; }
+    .eyebrow { color: #48604a; font-size: .78rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 4px; }
+    h2 { font-size: 1.35rem; line-height: 1.25; margin: 0 0 8px; }
+    h3 { font-size: 1.05rem; margin: 20px 0 8px; }
+    p { margin: 0 0 12px; }
+    .hint { color: #4d554b; }
+    .field { margin-top: 12px; font-weight: 650; }
+    .value { display: block; min-height: 48px; padding: 10px 12px; margin-top: 5px; background: #fff; border: 1px solid #9aab96; border-radius: 8px; font-weight: 400; }
+    .review:has(#pixel:checked) .value { border-radius: 0; border-width: 2px; }
+    .button { display: block; padding: 12px 16px; margin-top: 16px; min-height: 48px; background: var(--green); border-radius: 10px; color: white; text-align: center; font-weight: 700; }
+    .review:has(#pixel:checked) .button { border-radius: 0; box-shadow: 3px 3px 0 #C93B2B; }
+    .meta { display: inline-block; padding: 4px 9px; margin: 2px 3px 4px 0; background: var(--soft); border-radius: 8px; font-size: .9rem; }
+    .review:has(#pixel:checked) .meta { border-radius: 0; }
+    ul, ol { padding-left: 22px; margin: 8px 0 0; }
+    li { margin: 8px 0; }
+    .ingredient { list-style: none; padding: 0; }
+    .ingredient li { padding: 10px 8px; border-bottom: 1px solid var(--edge); }
+    .check { display: inline-block; width: 21px; height: 21px; margin-right: 8px; vertical-align: -4px; border: 2px solid var(--green); border-radius: 5px; text-align: center; line-height: 17px; color: var(--green); }
+    .review:has(#pixel:checked) .check { border-radius: 0; }
+    .list { background: var(--soft); border-radius: var(--radius); padding: 14px; white-space: pre-line; }
+    .notice { margin-top: 16px; color: #4d554b; font-size: .9rem; }
+    :focus-visible { outline: 3px solid #b05b2c; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main class="review">
+    <h1>Porównaj dwa style</h1>
+    <p class="intro">Przełącz styl i obejrzyj te same trzy ekrany. To statyczna makieta — pola i przyciski aplikacji są tylko przykładami.</p>
+    <fieldset>
+      <legend>Wybierz wygląd makiety</legend>
+      <div class="choices">
+        <label><input id="warm" type="radio" name="style" checked> A · Ciepły i prosty</label>
+        <label><input id="pixel" type="radio" name="style"> B · Subtelne piksele</label>
+      </div>
+    </fieldset>
+    <div class="screen">
+      <header class="appbar"><span class="brand"><span class="mark" aria-hidden="true"></span>obiadek</span><span class="account">Wyloguj</span></header>
+      <div class="content">
+        <section class="panel" aria-labelledby="criteria">
+          <p class="eyebrow">Kryteria</p>
+          <h2 id="criteria">Co dziś na obiad?</h2>
+          <p class="hint">Wybierz liczbę osób i opcjonalne kryteria.</p>
+          <div class="field">Liczba osób <span class="value">5</span></div>
+          <div class="field">Kuchnia <span class="value">Dowolna ▾</span></div>
+          <div class="field">Mięso <span class="value">Kurczak ▾</span></div>
+          <div class="field">Temperatura <span class="value">☑ Na ciepło &nbsp; □ Na zimno</span></div>
+          <span class="button">Znajdź propozycje</span>
+        </section>
+        <section class="panel" aria-labelledby="recipe">
+          <p class="eyebrow">Przepis dla 5 osób</p>
+          <h2 id="recipe">Kurczak z ryżem i warzywami</h2>
+          <span class="meta">45 min</span><span class="meta">około 55 zł</span>
+          <p class="hint">Zaznacz składniki, których potrzebujesz.</p>
+          <h3>Składniki</h3>
+          <ul class="ingredient"><li><span class="check">✓</span>700 g piersi z kurczaka</li><li><span class="check">✓</span>400 g ryżu</li><li><span class="check"></span>2 papryki</li><li><span class="check">✓</span>1 cukinia</li></ul>
+          <h3>Przygotowanie</h3>
+          <ol><li>Ugotuj ryż zgodnie z instrukcją na opakowaniu.</li><li>Pokrój kurczaka i warzywa, a następnie podsmaż do pełnego ugotowania mięsa.</li><li>Połącz składniki i dopraw do smaku.</li></ol>
+          <span class="button">Utwórz listę zakupów</span>
+        </section>
+        <section class="panel" aria-labelledby="shopping">
+          <p class="eyebrow">Na zakupy</p>
+          <h2 id="shopping">Lista zakupów</h2>
+          <p class="hint">Składniki, które zaznaczono w przepisie.</p>
+          <div class="list">700 g piersi z kurczaka
+400 g ryżu
+1 cukinia</div>
+          <span class="button">Kopiuj listę</span>
+          <span class="button">Udostępnij listę</span>
+        </section>
+      </div>
+    </div>
+    <p class="notice">Porównaj czytelność, wygodę i charakter obu wersji na telefonie. Jeśli żadna nie odpowiada rodzinie, obie można poprawić.</p>
+  </main>
+</body>
+</html>

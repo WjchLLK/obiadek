@@ -125,3 +125,39 @@ Użytkownik zaakceptował plan pięciu godzin tygodniowo przez pięć tygodni po
 ## Quality cross-check
 
 - Kwestie wskazane w kontroli dotyczące logowania, wersji Androida i prezentacji kosztu zostały rozstrzygnięte.
+
+## Zmiana: spójny i przyjemny interfejs
+
+### Problem i cel
+
+Strona startowa oraz dashboard i dalsze ekrany nie pasują do siebie wizualnie, a obecna estetyka nie odpowiada użytkownikom. Wybór kryteriów wymaga uproszczenia, a podczas oczekiwania brakuje informacji o tym, co się dzieje.
+
+Celem jest spójny, prosty i intuicyjny interfejs w całym przepływie, przyjemny w codziennym użyciu na telefonie. Prosty pixel art jest kierunkiem do sprawdzenia, nie przesądzonym wyborem; czytelność i wygoda mają pierwszeństwo.
+
+### Zakres zmiany
+
+- Ujednolicenie interfejsu od strony startowej przez wybór kryteriów, propozycje i przepis po listę zakupów.
+- Formularz wyboru kryteriów krok po kroku, z ikonami i nazwami. Użytkownik może pominąć kroki, wrócić do wcześniejszych wyborów i szybko przejść do propozycji bez wybierania opcjonalnych kryteriów.
+- Podczas oczekiwania na propozycje i generowanie przepisu użytkownik widzi komunikat oraz animację.
+- Po zakończeniu oczekiwania może zabrzmieć dźwięk. Jest domyślnie włączony i można go wyłączyć na czas bieżącego korzystania; ustawienie nie musi przetrwać odświeżenia. Brak dźwięku nie blokuje odbioru widocznego wyniku.
+
+### Zachowane zachowanie
+
+- Obecne kryteria i zasady dopasowania, propozycje posiłków, przepis oraz lista zakupów pozostają dostępne.
+- Wspólne konto i sposób dostępu pozostają bez zmian.
+- Obsługa pozostaje prosta, a akceptowalny czas wykonywania działań nie powinien się pogorszyć.
+
+### Kryteria sukcesu i czas
+
+- Żona korzysta z aplikacji codziennie przez dwa tygodnie.
+- Budżet zmiany: dwa tygodnie po pięć godzin; brak twardego terminu.
+
+### Poza zakresem
+
+- Nowe kryteria i zmiany zasad dopasowania posiłków — zmiana dotyczy interfejsu.
+- Nowe konta i zmiany modelu dostępu — obecny model pozostaje bez zmian.
+- Nowe funkcje przepisów i listy zakupów — obecne możliwości pozostają dostępne.
+
+### Otwarte pytanie
+
+- Jaką konkretną postać powinien mieć styl interfejsu po sprawdzeniu kierunku pixel art?

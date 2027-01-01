@@ -122,3 +122,248 @@
     @apply bg-background text-foreground;
   }
 }
+
+body {
+  background: #ebd9b4;
+  color: #231f1d;
+  font-family: system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 3px solid #9d2c20;
+  outline-offset: 3px;
+}
+
+.app-shell {
+  margin: 0 auto;
+  max-width: 64rem;
+  padding: 1rem;
+}
+
+.app-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid #b87a3d;
+  background: #faf8f5;
+}
+
+.brand {
+  color: #3e6b48;
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.brand::before {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 12px;
+  background: #c93b2b;
+  box-shadow:
+    4px 0 #c93b2b,
+    0 4px #c93b2b;
+  content: "";
+}
+
+.topbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.topbar-actions a,
+.topbar-actions button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  color: #31593a;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.surface {
+  border: 2px solid #b87a3d;
+  background: #faf8f5;
+  box-shadow: 4px 4px 0 #b87a3d;
+}
+
+.welcome-content {
+  margin: 4rem auto;
+  max-width: 48rem;
+}
+
+.welcome-panel,
+.auth-panel {
+  padding: 1.5rem;
+}
+
+.welcome-panel h1,
+.auth-panel h1 {
+  margin-bottom: 0.75rem;
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.auth-panel h1 {
+  overflow-wrap: anywhere;
+}
+
+.welcome-panel > p:not(.eyebrow),
+.auth-panel > p:not(.eyebrow) {
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.eyebrow {
+  margin-bottom: 0.5rem;
+  color: #31593a;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.primary-action {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 0;
+  background: #3e6b48;
+  padding: 0.75rem 1rem;
+  color: white;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 3px 3px 0 #c93b2b;
+}
+
+.primary-action:hover {
+  background: #31593a;
+}
+
+.welcome-steps {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.welcome-steps .surface {
+  padding: 1rem;
+}
+
+.welcome-steps strong {
+  color: #31593a;
+}
+
+.welcome-steps p {
+  margin-top: 0.5rem;
+}
+
+.auth-content {
+  max-width: 28rem;
+  margin: 4rem auto;
+}
+
+.meal-dashboard {
+  color: #231f1d;
+}
+
+.meal-dashboard #app-header header {
+  flex-wrap: wrap;
+  padding: 0.75rem 1rem;
+  border: 2px solid #b87a3d;
+  background: #faf8f5;
+}
+
+.meal-dashboard #meal-flow,
+.meal-dashboard #session-expired {
+  padding: 1.25rem 1rem;
+  border: 2px solid #b87a3d;
+  background: #faf8f5;
+  box-shadow: 4px 4px 0 #b87a3d;
+}
+
+.meal-dashboard p {
+  color: #413c36;
+}
+
+.meal-dashboard input:not([type="checkbox"]),
+.meal-dashboard select,
+.meal-dashboard textarea {
+  min-height: 48px;
+  border: 2px solid #b87a3d;
+  border-radius: 0;
+  background: white;
+  color: #231f1d;
+}
+
+.meal-dashboard input[type="checkbox"] {
+  flex-shrink: 0;
+  accent-color: #3e6b48;
+}
+
+.meal-dashboard fieldset label,
+.meal-dashboard .ingredient-option {
+  min-height: 48px;
+  border: 2px solid #b87a3d;
+  border-radius: 0;
+  background: white;
+}
+
+.meal-dashboard label:has(input:checked) {
+  border-color: #3e6b48;
+  background: #e4eee3;
+}
+
+.meal-dashboard button,
+.meal-dashboard #session-expired a {
+  min-height: 48px;
+  border: 2px solid #3e6b48;
+  border-radius: 0;
+  background: #faf8f5;
+  color: #31593a;
+}
+
+.meal-dashboard button:hover:not(:disabled) {
+  background: #e4eee3;
+}
+
+.meal-dashboard #submit,
+.meal-dashboard #create-shopping-list,
+.meal-dashboard #retry-recipe,
+.meal-dashboard #copy-shopping-list,
+.meal-dashboard .proposal-card button,
+.meal-dashboard #session-expired a {
+  background: #3e6b48;
+  color: white;
+  box-shadow: 3px 3px 0 #c93b2b;
+}
+
+.meal-dashboard #submit:hover:not(:disabled),
+.meal-dashboard #create-shopping-list:hover:not(:disabled),
+.meal-dashboard #retry-recipe:hover:not(:disabled),
+.meal-dashboard #copy-shopping-list:hover:not(:disabled),
+.meal-dashboard .proposal-card button:hover:not(:disabled) {
+  background: #31593a;
+}
+
+.meal-dashboard .proposal-card {
+  border: 2px solid #b87a3d;
+  border-radius: 0;
+  background: white;
+}
+
+@media (min-width: 40rem) {
+  .welcome-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
