@@ -284,6 +284,30 @@ body {
   background: #faf8f5;
 }
 
+.dashboard-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+@media (max-width: 34rem) {
+  .meal-dashboard #app-header .brand {
+    flex-basis: 100%;
+  }
+
+  .dashboard-header-actions {
+    width: 100%;
+  }
+
+  .dashboard-header-actions > * {
+    flex: 1;
+  }
+
+  .dashboard-header-actions button {
+    width: 100%;
+  }
+}
+
 .meal-dashboard #meal-flow,
 .meal-dashboard #session-expired {
   padding: 1.25rem 1rem;
@@ -360,6 +384,44 @@ body {
   border: 2px solid #b87a3d;
   border-radius: 0;
   background: white;
+}
+
+.meal-dashboard #back,
+.meal-dashboard #retry-recipe,
+.meal-dashboard #back-to-results,
+.meal-dashboard #create-shopping-list {
+  display: block;
+  margin-inline: auto;
+}
+
+.generation-wait:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.generation-pot {
+  width: 96px;
+  height: 96px;
+  flex: none;
+}
+
+.generation-steam {
+  animation: steam-rise 1.8s ease-in-out 2 alternate;
+}
+
+@keyframes steam-rise {
+  to {
+    opacity: 0.45;
+    transform: translateY(-5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .generation-steam {
+    animation: none;
+  }
 }
 
 @media (min-width: 40rem) {

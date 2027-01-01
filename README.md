@@ -158,6 +158,12 @@ The provider estimates total cost and preparation time; neither is guaranteed to
 generate a recipe for the requested number of people. AI-generated recipes are not independently verified; check their
 content before use. Returning to proposals or criteria preserves the current selections until the page is refreshed.
 
+While proposals or a recipe are generated, a pot illustration and a status message indicate that the app is working.
+The animation stops automatically after a few seconds and is disabled by the device's reduced-motion setting.
+The dashboard's sound control is on by default and can be changed while waiting; its setting resets on refresh.
+A short signal may play when generation succeeds, including an empty proposal list. Sound depends on the browser,
+device, volume and silent-mode settings; results remain visible if playback is unavailable.
+
 Select missing ingredients in the recipe and create a shopping list. Copy the full text or, where supported, use the
 device's share menu. The list is not saved: returning to proposals, starting a new search, or refreshing clears it.
 Clipboard and system sharing require HTTPS (or localhost) and browser support; if clipboard access is denied, select
