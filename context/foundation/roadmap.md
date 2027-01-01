@@ -40,7 +40,7 @@ Gwiazda przewodnia to najmniejszy rezultat obejmujący rzeczywiste doświadczeni
 | ID | Change ID | Outcome (użytkownik może…) | Prerequisites | PRD refs | Status |
 | --- | --- | --- | --- | --- | --- |
 | S-01 | consistent-meal-flow | Przejść od strony startowej do listy zakupów w spójnym, czytelnym interfejsie. | — | US-01, FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-007 | done |
-| S-02 | guided-meal-criteria | Wybrać kryteria krok po kroku albo szybko przejść do propozycji. | S-01 | US-01, FR-002, FR-003, FR-004 | planning |
+| S-02 | guided-meal-criteria | Wybrać kryteria krok po kroku albo szybko przejść do propozycji. | S-01 | US-01, FR-002, FR-003, FR-004 | in-progress |
 | S-03 | clear-generation-wait | Rozpoznać oczekiwanie na propozycje i przepis oraz sterować dźwiękiem zakończenia. | S-01 | US-01, FR-003, FR-005 | proposed |
 
 ## Baseline
@@ -83,7 +83,7 @@ Brak osobnych elementów przygotowawczych. Istniejący przepływ pozwala wprowad
 - **Blockers:** —
 - **Unknowns:** —
 - **Risk:** Uproszczona nawigacja nie może zmienić zasad wyboru ani dopasowania kryteriów.
-- **Status:** planning
+- **Status:** in-progress
 
 ### S-03: Czytelne oczekiwanie na wynik
 

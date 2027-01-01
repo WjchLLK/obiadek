@@ -3,14 +3,14 @@ import Layout from "@/layouts/Layout.astro";
 import { options } from "@/lib/meal-proposals";
 
 const single = [
-  ["cuisine", "Kuchnia"],
-  ["meat", "Mięso"],
-  ["carbohydrate", "Dodatek węglowodanowy"],
-  ["dishType", "Rodzaj dania"],
+  ["cuisine", "Kuchnia", "M3 12h18M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9ZM12 3V1"],
+  ["meat", "Mięso", "M4 13c0-5 4-9 9-9 4 0 7 3 7 7 0 5-4 9-9 9-4 0-7-3-7-7Zm9-3h.01"],
+  ["carbohydrate", "Dodatek węglowodanowy", "M12 21V5m0 7c-4 0-6-2-6-5 4 0 6 2 6 5Zm0 4c4 0 6-2 6-5-4 0-6 2-6 5Z"],
+  ["dishType", "Rodzaj dania", "M3 12h18a9 9 0 0 1-18 0Zm2 9h14M7 3v5m5-5v5m5-5v5"],
 ] as const;
 const multiple = [
-  ["temperature", "Temperatura"],
-  ["preparation", "Sposób obróbki"],
+  ["temperature", "Temperatura", "M12 3v10m-3 3a3 3 0 1 0 6 0c0-1-.5-2-1-2V5a2 2 0 0 0-4 0v9c-.5 0-1 1-1 2Z"],
+  ["preparation", "Sposób obróbki", "M4 9h16v3a8 8 0 0 1-16 0V9Zm4-6v3m4-3v3m4-3v3M2 9h20"],
 ] as const;
 ---
 
@@ -34,7 +34,7 @@ const multiple = [
       </h1>
       <p class="mb-6 text-slate-600">Wybierz liczbę osób i opcjonalne kryteria. Koszt i czas są szacunkowe.</p>
       <noscript>Do wyszukiwania propozycji włącz JavaScript.</noscript>
-      <form id="criteria-form" class="space-y-6">
+      <form id="criteria-form" novalidate class="space-y-6">
         <div>
           <label for="people" class="mb-2 block font-semibold">
             Liczba osób
@@ -47,11 +47,30 @@ const multiple = [
             max="20"
             value="5"
             required
+            aria-describedby="people-error"
             class="min-h-11 w-full rounded-lg border border-slate-400 bg-white px-3"
           />
+          <p id="people-error" role="alert" class="mt-2 text-red-700"></p>
         </div>
-        {single.map(([key, label]) => (
-          <div>
+        <p id="criteria-progress" aria-live="polite" class="text-sm font-semibold text-slate-600"></p>
+        {single.map(([key, label, icon], index) => (
+          <section data-criteria-step hidden={index !== 0} aria-labelledby={`${key}-heading`}>
+            <h2 id={`${key}-heading`} tabindex="-1" class="mb-3 flex items-center gap-2 text-xl font-semibold">
+              <svg
+                aria-hidden="true"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d={icon} />
+              </svg>
+              {label}
+            </h2>
             <label for={key} class="mb-2 block font-semibold">
               {label}
             </label>
@@ -61,27 +80,77 @@ const multiple = [
                 <option value={value}>{text}</option>
               ))}
             </select>
-          </div>
+          </section>
         ))}
-        {multiple.map(([key, label]) => (
-          <fieldset>
-            <legend class="mb-2 font-semibold">{label}</legend>
-            <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {Object.entries(options[key]).map(([value, text]) => (
-                <label class="flex min-h-11 items-center gap-3 rounded-lg border border-slate-300 px-3">
-                  <input type="checkbox" name={key} value={value} class="size-5 accent-emerald-700" />
-                  {text}
-                </label>
-              ))}
-            </div>
-          </fieldset>
+        {multiple.map(([key, label, icon]) => (
+          <section data-criteria-step hidden aria-labelledby={`${key}-heading`}>
+            <h2 id={`${key}-heading`} tabindex="-1" class="mb-3 flex items-center gap-2 text-xl font-semibold">
+              <svg
+                aria-hidden="true"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d={icon} />
+              </svg>
+              {label}
+            </h2>
+            <fieldset>
+              <legend class="mb-2 font-semibold">{label}</legend>
+              <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {Object.entries(options[key]).map(([value, text]) => (
+                  <label class="flex min-h-11 items-center gap-3 rounded-lg border border-slate-300 px-3">
+                    <input type="checkbox" name={key} value={value} class="size-5 accent-emerald-700" />
+                    {text}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </section>
         ))}
+        <div class="flex flex-wrap gap-3">
+          <button
+            type="button"
+            id="criteria-back"
+            class="min-h-11 rounded-lg border border-slate-400 px-4 font-semibold"
+            disabled
+          >
+            Wstecz
+          </button>
+          <button
+            type="button"
+            id="criteria-skip"
+            class="min-h-11 rounded-lg border border-slate-400 px-4 font-semibold"
+          >
+            Pomiń
+          </button>
+          <button
+            type="button"
+            id="criteria-next"
+            class="min-h-11 rounded-lg border border-slate-400 px-4 font-semibold"
+          >
+            Dalej
+          </button>
+        </div>
+        <p class="text-sm text-slate-600">Bez wybranych kryteriów zaproponujemy różne dania.</p>
         <button
           id="submit"
           type="submit"
           class="min-h-12 w-full rounded-lg bg-emerald-800 px-5 font-semibold text-white hover:bg-emerald-900 disabled:opacity-60"
         >
           Szukaj propozycji
+        </button>
+        <button
+          id="criteria-reset"
+          type="button"
+          class="min-h-11 w-full rounded-lg border border-slate-400 px-4 font-semibold"
+        >
+          Zacznij od nowa
         </button>
         <button
           id="previous-results"
@@ -203,10 +272,12 @@ const multiple = [
 </Layout>
 
 <script>
+  import { initCriteriaWizard } from "@/lib/criteria-wizard";
   import { formatIngredient, formatShoppingList } from "@/lib/shopping-list";
   import type { Recipe } from "@/lib/meal-recipe";
 
   const form = document.querySelector<HTMLFormElement>("#criteria-form")!;
+  const wizard = initCriteriaWizard(form, updatePreviousResults);
   const submit = document.querySelector<HTMLButtonElement>("#submit")!;
   const criteriaFields = form.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input, select");
   const message = document.querySelector<HTMLElement>("#message")!;
@@ -357,6 +428,7 @@ const multiple = [
     if (sessionExpired) return;
     clearShoppingState();
     const criteria = new FormData(form);
+    wizard.setPending(true);
     criteriaFields.forEach((field) => {
       field.disabled = true;
     });
@@ -415,6 +487,7 @@ const multiple = [
       criteriaFields.forEach((field) => {
         field.disabled = false;
       });
+      wizard.setPending(false);
       submit.disabled = sessionExpired;
       previousResults.disabled = false;
     }
