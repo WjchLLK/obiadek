@@ -40,7 +40,7 @@ Gwiazda przewodnia to najmniejszy rezultat obejmujący rzeczywiste doświadczeni
 | ID | Change ID | Outcome (użytkownik może…) | Prerequisites | PRD refs | Status |
 | --- | --- | --- | --- | --- | --- |
 | S-01 | consistent-meal-flow | Przejść od strony startowej do listy zakupów w spójnym, czytelnym interfejsie. | — | US-01, FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-007 | done |
-| S-02 | guided-meal-criteria | Wybrać kryteria krok po kroku albo szybko przejść do propozycji. | S-01 | US-01, FR-002, FR-003, FR-004 | in-progress |
+| S-02 | guided-meal-criteria | Wybrać kryteria krok po kroku albo szybko przejść do propozycji. | S-01 | US-01, FR-002, FR-003, FR-004 | done |
 | S-03 | clear-generation-wait | Rozpoznać oczekiwanie na propozycje i przepis oraz sterować dźwiękiem zakończenia. | S-01 | US-01, FR-003, FR-005 | proposed |
 
 ## Baseline
@@ -85,7 +85,7 @@ Brak osobnych elementów przygotowawczych. Istniejący przepływ pozwala wprowad
 - **Blockers:** —
 - **Unknowns:** —
 - **Risk:** Uproszczona nawigacja nie może zmienić zasad wyboru ani dopasowania kryteriów.
-- **Status:** in-progress
+- **Status:** done
 
 ### S-03: Czytelne oczekiwanie na wynik
 
@@ -128,6 +128,7 @@ Brak osobnych elementów przygotowawczych. Istniejący przepływ pozwala wprowad
 
 ## Done
 
+- **S-02: Użytkownik może wybierać kryteria kolejno, widząc ikony i nazwy, pomijać kroki, wracać do poprzednich wyborów albo szybko uzyskać propozycje bez opcjonalnych kryteriów.** — Archived 2027-01-01 → `context/archive/2027-01-01-guided-meal-criteria/`. Lesson: —.
 - **S-01: Użytkownik może przejść od strony startowej do listy zakupów w spójnym, czytelnym na telefonie interfejsie, zachowując dostęp, kryteria, propozycje, przepis i kopiowanie lub udostępnianie listy.** — Archived 2027-01-01 → `context/archive/2027-01-01-consistent-meal-flow/`. Lesson: —.
 
 Poniższe wpisy dotyczą M-1; identyfikatory wycinków są lokalne dla kamienia milowego.
