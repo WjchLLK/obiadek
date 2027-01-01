@@ -1,10 +1,10 @@
 ---
 change_id: consistent-meal-flow
 title: Spójny przepływ od startu do listy zakupów
-status: impl_reviewed
+status: archived
 created: 2027-01-01
 updated: 2027-01-01
-archived_at: null
+archived_at: 2027-01-01T17:42:17Z
 ---
 
 ## Notes

@@ -124,14 +124,14 @@ No data migration is planned. The change replaces the current criteria presentat
 
 #### Automated
 
-- [ ] 1.1 Focused wizard edge-case tests pass, including skip/back retention, both quick-submit cases, multi-select serialization and invalid people values.
-- [ ] 1.2 Existing proposal and recipe tests pass: `node --test tests/meal-proposals.test.mjs tests/meal-recipe.test.mjs`.
-- [ ] 1.3 Project static checks pass: `npm run lint` and `npx astro check`.
+- [x] 1.1 Focused wizard edge-case tests pass, including skip/back retention, both quick-submit cases, multi-select serialization and invalid people values. — 4fd1a45
+- [x] 1.2 Existing proposal and recipe tests pass: `node --test tests/meal-proposals.test.mjs tests/meal-recipe.test.mjs`. — 4fd1a45
+- [x] 1.3 Project static checks pass: `npm run lint` and `npx astro check`. — 4fd1a45
 
 #### Manual
 
-- [ ] 1.4 On a phone-sized viewport, move forward, skip and go back; chosen single and multiple values remain selected, labels and icons are readable, and no horizontal scrolling is needed.
-- [ ] 1.5 Submit immediately with no optional criteria; then select criteria and quick-submit, verifying those choices are sent and results can return to unchanged criteria and previous results.
-- [ ] 1.6 With people set to 0 or 21, quick submission shows an accessible error and focuses the visible people field without sending a proposal request.
-- [ ] 1.7 Using keyboard and a screen reader, verify step indication, focus, control names and error announcements; verify touch targets on Android 15+ when available.
-- [ ] 1.8 With controlled responses, verify empty, error and expired-session paths and select a proposal to confirm the recipe receives the same criteria; return through the existing flow.
+- [x] 1.4 On a phone-sized viewport, move forward, skip and go back; chosen single and multiple values remain selected, labels and icons are readable, and no horizontal scrolling is needed. — 4fd1a45
+- [x] 1.5 Submit immediately with no optional criteria; then select criteria and quick-submit, verifying those choices are sent and results can return to unchanged criteria and previous results. — 4fd1a45
+- [x] 1.6 With people set to 0 or 21, quick submission shows an accessible error and focuses the visible people field without sending a proposal request. — 4fd1a45
+- [x] 1.7 Using keyboard and a screen reader, verify step indication, focus, control names and error announcements; verify touch targets on Android 15+ when available. — 4fd1a45
+- [x] 1.8 With controlled responses, verify empty, error and expired-session paths and select a proposal to confirm the recipe receives the same criteria; return through the existing flow. — 4fd1a45

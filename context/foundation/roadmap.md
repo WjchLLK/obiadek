@@ -39,13 +39,13 @@ Gwiazda przewodnia to najmniejszy rezultat obejmujący rzeczywiste doświadczeni
 
 | ID | Change ID | Outcome (użytkownik może…) | Prerequisites | PRD refs | Status |
 | --- | --- | --- | --- | --- | --- |
-| S-01 | consistent-meal-flow | Przejść od strony startowej do listy zakupów w spójnym, czytelnym interfejsie. | — | US-01, FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-007 | in-progress |
-| S-02 | guided-meal-criteria | Wybrać kryteria krok po kroku albo szybko przejść do propozycji. | S-01 | US-01, FR-002, FR-003, FR-004 | planning |
+| S-01 | consistent-meal-flow | Przejść od strony startowej do listy zakupów w spójnym, czytelnym interfejsie. | — | US-01, FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-007 | done |
+| S-02 | guided-meal-criteria | Wybrać kryteria krok po kroku albo szybko przejść do propozycji. | S-01 | US-01, FR-002, FR-003, FR-004 | in-progress |
 | S-03 | clear-generation-wait | Rozpoznać oczekiwanie na propozycje i przepis oraz sterować dźwiękiem zakończenia. | S-01 | US-01, FR-003, FR-005 | proposed |
 
 ## Baseline
 
-Punkt bazowy zbadany w kodzie i potwierdzony przez użytkownika; wcześniejsze wdrożenie jest udokumentowane, ale nie sprawdzono bieżącego stanu usługi.
+Punkt bazowy zbadany przed rozpoczęciem M-2 i potwierdzony przez użytkownika; wcześniejsze wdrożenie jest udokumentowane, ale nie sprawdzono bieżącego stanu usługi. Opis poniżej zachowuje stan początkowy, nie bieżący stan implementacji.
 
 - **Frontend: present** — istnieje przepływ kryteria → propozycje → przepis → lista zakupów z powrotami; kryteria są na jednym ekranie, oczekiwanie sygnalizuje tekst, a w zbadanym przepływie nie znaleziono dźwięku (`src/pages/dashboard.astro`).
 - **Backend / API: present** — istnieją chronione operacje propozycji i przepisu (`src/pages/api/meal-proposals.ts`, `src/pages/api/meal-recipe.ts`).
@@ -53,6 +53,8 @@ Punkt bazowy zbadany w kodzie i potwierdzony przez użytkownika; wcześniejsze w
 - **Auth: present** — istnieją sesje, logowanie i ochrona panelu (`src/lib/supabase.ts`, `src/middleware.ts`).
 - **Deploy / infra: present** — istnieje konfiguracja oraz zapis wcześniejszego wdrożenia; nie jest to potwierdzenie obecnego stanu usługi (`wrangler.jsonc`, `context/changes/deployment/deploy-plan.md`).
 - **Observability: partial** — istnieje podstawowa konfiguracja obserwowalności; nie potwierdzono monitorowania funkcji produktu (`wrangler.jsonc`).
+
+Po ustaleniu punktu bazowego zaimplementowano krokowy wybór kryteriów w ramach S-02. Zmiana pozostaje w toku: ustalenie przeglądu dotyczące testu integracyjnego nie zostało jeszcze rozstrzygnięte.
 
 ## Foundations
 
@@ -71,7 +73,7 @@ Brak osobnych elementów przygotowawczych. Istniejący przepływ pozwala wprowad
 - **Unknowns:**
   - Jaką konkretną postać powinien mieć styl interfejsu po sprawdzeniu kierunku pixel art? — Owner: użytkownik. Block: no.
 - **Risk:** Ujednolicenie wielu ekranów nie może pogorszyć czytelności na telefonie ani naruszyć istniejących funkcji; styl należy sprawdzić z użytkownikami zamiast go zakładać.
-- **Status:** in-progress
+- **Status:** done
 
 ### S-02: Wybór kryteriów krok po kroku
 
@@ -83,7 +85,7 @@ Brak osobnych elementów przygotowawczych. Istniejący przepływ pozwala wprowad
 - **Blockers:** —
 - **Unknowns:** —
 - **Risk:** Uproszczona nawigacja nie może zmienić zasad wyboru ani dopasowania kryteriów.
-- **Status:** planning
+- **Status:** in-progress
 
 ### S-03: Czytelne oczekiwanie na wynik
 
@@ -101,9 +103,9 @@ Brak osobnych elementów przygotowawczych. Istniejący przepływ pozwala wprowad
 
 | Roadmap ID | Change ID | Suggested issue title | Ready for `/10x-plan` | Notes |
 | --- | --- | --- | --- | --- |
-| S-01 | consistent-meal-flow | Spójny przepływ od startu do listy zakupów | yes | Pierwszy rezultat do oceny przez rodzinę. |
-| S-02 | guided-meal-criteria | Wybór kryteriów krok po kroku | no | Po S-01. |
-| S-03 | clear-generation-wait | Czytelne oczekiwanie na wynik | no | Po S-01; równolegle z S-02. |
+| S-01 | consistent-meal-flow | Spójny przepływ od startu do listy zakupów | no | Zmiana ukończona i zarchiwizowana. |
+| S-02 | guided-meal-criteria | Wybór kryteriów krok po kroku | no | Plan wdrożony; przegląd pozostaje do rozstrzygnięcia. |
+| S-03 | clear-generation-wait | Czytelne oczekiwanie na wynik | yes | S-01 ukończone; można planować równolegle z S-02. |
 
 ## Open Roadmap Questions
 
@@ -125,6 +127,8 @@ Brak osobnych elementów przygotowawczych. Istniejący przepływ pozwala wprowad
 - **M-1: Rodzinne planowanie obiadu** (`family-meal-planning`) — closed 2026-12-17. Rodzina może wybrać obiad, odczytać przepis i utworzyć listę zakupów do skopiowania lub udostępnienia.
 
 ## Done
+
+- **S-01: Użytkownik może przejść od strony startowej do listy zakupów w spójnym, czytelnym na telefonie interfejsie, zachowując dostęp, kryteria, propozycje, przepis i kopiowanie lub udostępnianie listy.** — Archived 2027-01-01 → `context/archive/2027-01-01-consistent-meal-flow/`. Lesson: —.
 
 Poniższe wpisy dotyczą M-1; identyfikatory wycinków są lokalne dla kamienia milowego.
 
