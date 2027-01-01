@@ -22,6 +22,10 @@ Przygotowanie obiadu dla pięcioosobowej rodziny wiąże się z nużącym wymyś
 
 Wygodniej byłoby wybrać spośród trzech propozycji spełniających wstępne kryteria.
 
+Strona startowa oraz dashboard i dalsze ekrany nie pasują do siebie wizualnie, a obecna estetyka nie odpowiada użytkownikom. Wybór kryteriów wymaga uproszczenia, a podczas oczekiwania brakuje informacji o tym, co się dzieje.
+
+Celem jest spójny, prosty i intuicyjny interfejs w całym przepływie, przyjemny w codziennym użyciu na telefonie. Prosty pixel art jest kierunkiem do sprawdzenia, nie przesądzonym wyborem; czytelność i wygoda mają pierwszeństwo.
+
 ## User & Persona
 
 Głównymi użytkownikami są autor pomysłu i jego żona, planujący obiad dla rodziny: dwojga dorosłych i trojga dzieci.
@@ -32,6 +36,7 @@ Głównymi użytkownikami są autor pomysłu i jego żona, planujący obiad dla 
 
 - Pełny przepływ: podanie kryteriów, trzy propozycje, wybór potrawy, przepis i składniki, wskazanie produktów do zakupów oraz utworzenie listy zakupów.
 - Korzystanie z pełnego przepływu średnio cztery dni w tygodniu.
+- Kryterium sukcesu zmiany interfejsu: żona korzysta z aplikacji codziennie przez dwa tygodnie.
 
 ### Secondary
 
@@ -42,6 +47,10 @@ Głównymi użytkownikami są autor pomysłu i jego żona, planujący obiad dla 
 - Przepis i lista zakupów są czytelne na telefonie bez powiększania i przewijania w poziomie.
 - Składniki można wygodnie zaznaczać palcem.
 - Listę można skopiować lub udostępnić jako tekst z telefonu; systemowe menu udostępniania, jeśli jest dostępne.
+- Obecne kryteria i zasady dopasowania, propozycje posiłków, przepis oraz lista zakupów pozostają dostępne; wspólne konto i sposób dostępu pozostają bez zmian.
+- Obsługa pozostaje prosta, a akceptowalny czas wykonywania działań nie powinien się pogorszyć.
+
+Budżet zmiany interfejsu: dwa tygodnie po pięć godzin; brak twardego terminu.
 
 ## User Stories
 
@@ -76,6 +85,13 @@ Głównymi użytkownikami są autor pomysłu i jego żona, planujący obiad dla 
 - FR-007: Użytkownik może skopiować listę zakupów i udostępnić ją jako tekst z telefonu. Priority: must-have
   > Socrates: Trwały zapis listy zwiększa zakres; decyzja: zachować tylko kopiowanie i udostępnianie.
 
+### Spójny interfejs i oczekiwanie
+
+- Interfejs jest ujednolicony od strony startowej przez wybór kryteriów, propozycje i przepis po listę zakupów.
+- Formularz wyboru kryteriów prowadzi krok po kroku, z ikonami i nazwami. Użytkownik może pominąć kroki, wrócić do wcześniejszych wyborów i szybko przejść do propozycji bez wybierania opcjonalnych kryteriów.
+- Podczas oczekiwania na propozycje i generowanie przepisu użytkownik widzi komunikat oraz animację.
+- Po zakończeniu oczekiwania może zabrzmieć dźwięk. Jest domyślnie włączony i można go wyłączyć na czas bieżącego korzystania; ustawienie nie musi przetrwać odświeżenia. Brak dźwięku nie blokuje odbioru widocznego wyniku.
+
 ## Non-Functional Requirements
 
 - Aplikacja działa na telefonach z systemem Android 15 i nowszym.
@@ -101,7 +117,8 @@ Użytkownik i jego żona korzystają w MVP ze wspólnego konta i wspólnych dany
 - Filtr wysokobiałkowy i szczegółowe wartości odżywcze — poza pierwszą wersją.
 - Działanie offline — nie jest wymagane w MVP.
 - Wiele kont — MVP ogranicza się do wspólnego konta.
+- W ramach zmiany interfejsu: nowe kryteria, zmiany zasad dopasowania posiłków, nowe konta, zmiany modelu dostępu oraz nowe funkcje przepisów i listy zakupów.
 
 ## Open Questions
 
-Brak otwartych pytań z dotychczasowej kontroli.
+- Jaką konkretną postać powinien mieć styl interfejsu po sprawdzeniu kierunku pixel art?

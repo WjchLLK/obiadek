@@ -3,139 +3,130 @@ project: Obiadek
 version: 1
 status: draft
 created: 2026-11-22
-updated: 2026-12-05
+updated: 2027-01-01
 prd_version: 1
-main_goal: low-complexity
+main_goal: market-feedback
 top_blocker: capacity
-milestone_id: family-meal-planning
-milestone_seq: 1
+milestone_id: comfortable-meal-planning
+milestone_seq: 2
 milestone_status: open
 ---
 
 # Roadmap: Obiadek
 
-> Na podstawie `context/foundation/prd.md` oraz automatycznie zbadanego punktu bazowego kodu. Dokument jest rozwijany w miejscu; elementy poniżej występują w kolejności zależności.
+> Na podstawie `context/foundation/prd.md` (v1) i automatycznie zbadanego punktu bazowego. Dokument jest kontynuowany w miejscu; elementy są uporządkowane według zależności.
 
 ## Milestone
 
-**M-1: Rodzinne planowanie obiadu** — Status: open
+**M-2: Wygodne planowanie obiadu** — Status: open
 
-- **Intent:** Umożliwić rodzinie wybór pasującego obiadu, odczyt przepisu i przygotowanie listy brakujących produktów do skopiowania lub udostępnienia.
-- **Source materials:** `context/foundation/prd.md` (v1).
+- **Intent:** Umożliwić rodzinie korzystanie ze spójnego, czytelnego na telefonie przepływu od strony startowej do listy zakupów oraz sprawdzić jego wygodę w codziennym użyciu. Uprościć wybór kryteriów i zapewnić informację podczas oczekiwania, bez zmiany dotychczasowych możliwości.
+- **Source materials:** `context/foundation/prd.md` (v1), w tym wymagania „Spójny interfejs i oczekiwanie”.
 - **Done when:** wszystkie poniższe elementy F-NN i S-NN mają status `done`.
-- **Scope anchors:** US-01, FR-001–FR-007, wymagania dotyczące telefonów i kontroli dostępu.
+- **Scope anchors:** US-01, FR-001–FR-007, „Spójny interfejs i oczekiwanie”, wymagania dotyczące telefonów i kontroli dostępu.
 
 ## Vision recap
 
-Przygotowanie obiadu dla pięcioosobowej rodziny wymaga nużącego szukania potraw, podejmowania decyzji i planowania zakupów. Wygodniej byłoby wybrać spośród trzech propozycji spełniających wstępne kryteria.
+Strona startowa oraz dashboard i dalsze ekrany nie pasują do siebie wizualnie, a obecna estetyka nie odpowiada użytkownikom. Wybór kryteriów wymaga uproszczenia, a podczas oczekiwania brakuje informacji o tym, co się dzieje. Celem jest spójny, prosty i intuicyjny interfejs w całym przepływie, przyjemny w codziennym użyciu na telefonie.
 
 ## North star
 
-Gwiazda przewodnia to najmniejszy wynik obejmujący cały fragment doświadczenia użytkownika, który sprawdza podstawową użyteczność produktu.
+Gwiazda przewodnia to najmniejszy rezultat obejmujący rzeczywiste doświadczenie użytkownika, który pozwala sprawdzić podstawową wartość zmiany.
 
-**S-03: Wybór potrawy i odczyt przepisu** — pozwala sprawdzić zarówno przydatność propozycji, jak i dostępność przepisu, zanim powstanie lista zakupów.
+**S-01: Spójny przepływ od startu do listy zakupów** — pozwala rodzinie ocenić całość doświadczenia w praktyce, zachowując istniejące możliwości.
 
 ## At a glance
 
 | ID | Change ID | Outcome (użytkownik może…) | Prerequisites | PRD refs | Status |
 | --- | --- | --- | --- | --- | --- |
-| S-01 | shared-family-access | Zalogować się do wspólnego konta i uzyskać dostęp do wspólnych danych. | — | FR-001 | done |
-| S-02 | matching-meal-proposals | Podać kryteria i otrzymać pasujące propozycje albo informację o ich braku. | S-01 | US-01, FR-002, FR-003, FR-004 | done |
-| S-03 | choose-meal-recipe | Wybrać propozycję i odczytać przepis oraz składniki. | S-02 | US-01, FR-005 | done |
-| S-04 | share-shopping-list | Wybrać brakujące składniki, utworzyć listę i skopiować ją lub udostępnić jako tekst. | S-03 | US-01, FR-006, FR-007 | done |
+| S-01 | consistent-meal-flow | Przejść od strony startowej do listy zakupów w spójnym, czytelnym interfejsie. | — | US-01, FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-007 | in-progress |
+| S-02 | guided-meal-criteria | Wybrać kryteria krok po kroku albo szybko przejść do propozycji. | S-01 | US-01, FR-002, FR-003, FR-004 | planning |
+| S-03 | clear-generation-wait | Rozpoznać oczekiwanie na propozycje i przepis oraz sterować dźwiękiem zakończenia. | S-01 | US-01, FR-003, FR-005 | proposed |
 
 ## Baseline
 
-Stan zbadany automatycznie na podstawie repozytorium; deklaracje wyboru technologii nie są dowodem ukończenia funkcji.
+Punkt bazowy zbadany w kodzie i potwierdzony przez użytkownika; wcześniejsze wdrożenie jest udokumentowane, ale nie sprawdzono bieżącego stanu usługi.
 
-- **Frontend: partial** — istnieją strony startowe, logowanie i przykładowy panel, bez interfejsu wyboru obiadu (`src/pages/`, `src/pages/dashboard.astro`).
-- **Backend / API: partial** — istnieją operacje uwierzytelniania, bez odnalezionego API potraw (`src/pages/api/auth/`).
-- **Data: absent** — nie znaleziono schematu, migracji ani danych początkowych dla potraw; istnieje konfiguracja dostawcy danych (`supabase/config.toml`).
-- **Auth: partial** — istnieją sesje i ochrona panelu, lecz logowanie używa e-maila, a rejestracja jest dostępna; PRD wymaga wspólnego konta z loginem i hasłem (`src/middleware.ts`, `src/pages/api/auth/signin.ts`, `src/pages/api/auth/signup.ts`).
-- **Deploy / infra: partial** — konfiguracja środowiska i CI istnieją; automatyczna publikacja po scaleniu nie jest skonfigurowana (`wrangler.jsonc`, `.github/workflows/ci.yml`, `context/foundation/infrastructure.md`).
-- **Observability: partial** — włączona jest podstawowa obserwowalność platformy; nie znaleziono instrumentacji domenowej (`wrangler.jsonc`).
+- **Frontend: present** — istnieje przepływ kryteria → propozycje → przepis → lista zakupów z powrotami; kryteria są na jednym ekranie, oczekiwanie sygnalizuje tekst, a w zbadanym przepływie nie znaleziono dźwięku (`src/pages/dashboard.astro`).
+- **Backend / API: present** — istnieją chronione operacje propozycji i przepisu (`src/pages/api/meal-proposals.ts`, `src/pages/api/meal-recipe.ts`).
+- **Data: partial** — dostawca danych obsługuje uwierzytelnianie, a propozycje i przepisy są generowane bez ich zapisu do bazy (`src/lib/supabase.ts`, `src/pages/api/meal-recipe.ts`).
+- **Auth: present** — istnieją sesje, logowanie i ochrona panelu (`src/lib/supabase.ts`, `src/middleware.ts`).
+- **Deploy / infra: present** — istnieje konfiguracja oraz zapis wcześniejszego wdrożenia; nie jest to potwierdzenie obecnego stanu usługi (`wrangler.jsonc`, `context/changes/deployment/deploy-plan.md`).
+- **Observability: partial** — istnieje podstawowa konfiguracja obserwowalności; nie potwierdzono monitorowania funkcji produktu (`wrangler.jsonc`).
 
 ## Foundations
 
-Brak osobnych elementów przygotowawczych: minimalne dane, dostęp i ścieżki weryfikacji należy wprowadzić w pierwszych wycinkach, które ich potrzebują.
+Brak osobnych elementów przygotowawczych. Istniejący przepływ pozwala wprowadzać i oceniać zmiany bez odtwarzania warstw technicznych.
 
 ## Slices
 
-### S-01: Dostęp do wspólnego konta
+### S-01: Spójny przepływ od startu do listy zakupów
 
-- **Outcome:** Użytkownik może zalogować się loginem i hasłem do wspólnego konta i uzyskać dostęp do wspólnych danych.
-- **Change ID:** shared-family-access
-- **PRD refs:** FR-001
+- **Outcome:** Użytkownik może przejść od strony startowej do listy zakupów w spójnym, czytelnym na telefonie interfejsie, zachowując dostęp, kryteria, propozycje, przepis i kopiowanie lub udostępnianie listy.
+- **Change ID:** consistent-meal-flow
+- **PRD refs:** US-01, FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-007
 - **Prerequisites:** —
 - **Parallel with:** —
 - **Blockers:** —
-- **Unknowns:** —
-- **Risk:** Istniejący przykład obsługuje e-mail i rejestrację, więc nie dowodzi zgodności z modelem jednego wspólnego konta.
-- **Status:** done
+- **Unknowns:**
+  - Jaką konkretną postać powinien mieć styl interfejsu po sprawdzeniu kierunku pixel art? — Owner: użytkownik. Block: no.
+- **Risk:** Ujednolicenie wielu ekranów nie może pogorszyć czytelności na telefonie ani naruszyć istniejących funkcji; styl należy sprawdzić z użytkownikami zamiast go zakładać.
+- **Status:** in-progress
 
-### S-02: Pasujące propozycje obiadu
+### S-02: Wybór kryteriów krok po kroku
 
-- **Outcome:** Użytkownik może podać liczbę osób i opcjonalne kryteria oraz otrzymać do trzech pasujących propozycji z kosztem i czasem albo informację o braku wyników i powrót do kryteriów.
-- **Change ID:** matching-meal-proposals
+- **Outcome:** Użytkownik może wybierać kryteria kolejno, widząc ikony i nazwy, pomijać kroki, wracać do poprzednich wyborów albo szybko uzyskać propozycje bez opcjonalnych kryteriów.
+- **Change ID:** guided-meal-criteria
 - **PRD refs:** US-01, FR-002, FR-003, FR-004
 - **Prerequisites:** S-01
-- **Parallel with:** —
-- **Blockers:** —
-- **Unknowns:**
-  - Skąd pochodzą sprawdzone dane potraw i szacunki kosztów? — Owner: team. Block: no.
-- **Risk:** Brak danych domenowych może ograniczyć jakość dopasowań; należy zachować reguły łączenia kryteriów i zaokrąglania kosztu z PRD.
-- **Status:** done
-
-### S-03: Wybór potrawy i odczyt przepisu
-
-- **Outcome:** Użytkownik może wybrać zaproponowaną potrawę i odczytać jej przepis oraz składniki na telefonie.
-- **Change ID:** choose-meal-recipe
-- **PRD refs:** US-01, FR-005
-- **Prerequisites:** S-02
-- **Parallel with:** —
-- **Blockers:** —
-- **Unknowns:**
-  - Jak pozyskać i sprawdzić kompletne przepisy oraz składniki dla proponowanych potraw? — Owner: team. Block: no.
-- **Risk:** Propozycje bez wiarygodnych przepisów nie realizują podstawowego przepływu rodziny.
-- **Status:** done
-
-### S-04: Lista brakujących zakupów
-
-- **Outcome:** Użytkownik może wygodnie zaznaczyć brakujące składniki, utworzyć czytelną listę oraz skopiować ją lub udostępnić jako tekst z telefonu.
-- **Change ID:** share-shopping-list
-- **PRD refs:** US-01, FR-006, FR-007
-- **Prerequisites:** S-03
-- **Parallel with:** —
+- **Parallel with:** S-03
 - **Blockers:** —
 - **Unknowns:** —
-- **Risk:** Udostępnianie zależy od możliwości urządzenia; kopiowanie pozostaje potrzebną ścieżką przekazania tekstu.
-- **Status:** done
+- **Risk:** Uproszczona nawigacja nie może zmienić zasad wyboru ani dopasowania kryteriów.
+- **Status:** planning
+
+### S-03: Czytelne oczekiwanie na wynik
+
+- **Outcome:** Użytkownik może podczas generowania propozycji i przepisu zobaczyć komunikat i animację oraz wyłączyć domyślnie włączony dźwięk zakończenia na czas bieżącego korzystania; brak dźwięku nie blokuje widocznego wyniku.
+- **Change ID:** clear-generation-wait
+- **PRD refs:** US-01, FR-003, FR-005
+- **Prerequisites:** S-01
+- **Parallel with:** S-02
+- **Blockers:** —
+- **Unknowns:** —
+- **Risk:** Informacja o zakończeniu nie może zależeć od tego, czy urządzenie odtworzy dźwięk.
+- **Status:** proposed
 
 ## Backlog Handoff
 
 | Roadmap ID | Change ID | Suggested issue title | Ready for `/10x-plan` | Notes |
 | --- | --- | --- | --- | --- |
-| S-01 | shared-family-access | Dostęp do wspólnego konta | yes | Pierwszy warunek dalszego przepływu. |
-| S-02 | matching-meal-proposals | Pasujące propozycje obiadu | no | Po S-01. |
-| S-03 | choose-meal-recipe | Wybór potrawy i odczyt przepisu | no | Po S-02. |
-| S-04 | share-shopping-list | Lista brakujących zakupów | no | Po S-03. |
+| S-01 | consistent-meal-flow | Spójny przepływ od startu do listy zakupów | yes | Pierwszy rezultat do oceny przez rodzinę. |
+| S-02 | guided-meal-criteria | Wybór kryteriów krok po kroku | no | Po S-01. |
+| S-03 | clear-generation-wait | Czytelne oczekiwanie na wynik | no | Po S-01; równolegle z S-02. |
 
 ## Open Roadmap Questions
 
-Brak pytań przekrojowych zgłoszonych jako otwarte w PRD.
+1. **Jaką konkretną postać powinien mieć styl interfejsu po sprawdzeniu kierunku pixel art?** — Owner: użytkownik. Block: —; do rozstrzygnięcia podczas sprawdzania kierunku wizualnego w S-01.
 
 ## Parked
 
-- **Historia potraw i oceny** — poza zakresem pierwszej wersji według PRD.
-- **Trwały zapis listy zakupów** — PRD wymaga kopiowania i udostępniania tekstu.
+- **Historia potraw i oceny** — poza zakresem pierwszej wersji w PRD; wcześniej wskazany kandydat na osobny kamień milowy, wymagający doprecyzowania zakresu.
+- **Trwały zapis listy zakupów** — PRD przewiduje kopiowanie i udostępnianie tekstu.
 - **Eksport PDF** — PRD odkłada go na rzecz udostępniania tekstu.
 - **Filtr wysokobiałkowy i szczegółowe wartości odżywcze** — poza zakresem pierwszej wersji według PRD.
 - **Działanie offline** — niewymagane w pierwszej wersji według PRD.
 - **Wiele kont** — PRD przewiduje jedno wspólne konto.
+- **Nowe kryteria i zmiany zasad dopasowania** — poza zakresem zmiany interfejsu według PRD.
+- **Zmiany modelu dostępu oraz nowe funkcje przepisów i listy zakupów** — poza zakresem zmiany interfejsu według PRD.
 
 ## Milestone History
 
+- **M-1: Rodzinne planowanie obiadu** (`family-meal-planning`) — closed 2026-12-17. Rodzina może wybrać obiad, odczytać przepis i utworzyć listę zakupów do skopiowania lub udostępnienia.
+
 ## Done
+
+Poniższe wpisy dotyczą M-1; identyfikatory wycinków są lokalne dla kamienia milowego.
 
 - **S-01: Użytkownik może zalogować się loginem i hasłem do wspólnego konta i uzyskać dostęp do wspólnych danych.** — Archived 2026-11-25 → `context/archive/2026-11-24-shared-family-access/`. Lesson: —.
 - **S-02: Użytkownik może podać liczbę osób i opcjonalne kryteria oraz otrzymać do trzech pasujących propozycji z kosztem i czasem albo informację o braku wyników i powrót do kryteriów.** — Archived 2026-11-30 → `context/archive/2026-11-28-matching-meal-proposals/`. Lesson: —.
