@@ -41,7 +41,7 @@ Gwiazda przewodnia to najmniejszy rezultat obejmujący rzeczywiste doświadczeni
 | --- | --- | --- | --- | --- | --- |
 | S-01 | consistent-meal-flow | Przejść od strony startowej do listy zakupów w spójnym, czytelnym interfejsie. | — | US-01, FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-007 | done |
 | S-02 | guided-meal-criteria | Wybrać kryteria krok po kroku albo szybko przejść do propozycji. | S-01 | US-01, FR-002, FR-003, FR-004 | done |
-| S-03 | clear-generation-wait | Rozpoznać oczekiwanie na propozycje i przepis oraz sterować dźwiękiem zakończenia. | S-01 | US-01, FR-003, FR-005 | proposed |
+| S-03 | clear-generation-wait | Rozpoznać oczekiwanie na propozycje i przepis oraz sterować dźwiękiem zakończenia. | S-01 | US-01, FR-003, FR-005 | in-progress |
 
 ## Baseline
 
@@ -97,7 +97,7 @@ Brak osobnych elementów przygotowawczych. Istniejący przepływ pozwala wprowad
 - **Blockers:** —
 - **Unknowns:** —
 - **Risk:** Informacja o zakończeniu nie może zależeć od tego, czy urządzenie odtworzy dźwięk.
-- **Status:** proposed
+- **Status:** in-progress
 
 ## Backlog Handoff
 
