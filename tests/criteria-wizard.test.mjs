@@ -54,8 +54,9 @@ void test("back and next retain choices and quick submit serializes repeated val
   }
   click("#criteria-back");
   click("#criteria-back");
-  click("#criteria-next");
-  click("#criteria-next");
+  assert.equal(document.activeElement?.textContent, "Kuchnia");
+  assert.equal(document.querySelectorAll("[data-criteria-step]:not([hidden])").length, 1);
+  assert.equal(document.querySelector("[data-criteria-step]:not([hidden]) h2")?.textContent, "Kuchnia");
   form.requestSubmit();
   assert.deepEqual(requests[0], [
     ["people", "5"],
@@ -64,7 +65,7 @@ void test("back and next retain choices and quick submit serializes repeated val
     ["temperature", "hot"],
     ["temperature", "cold"],
   ]);
-  assert.equal(document.activeElement?.textContent, "Temperatura");
+  assert.equal(document.activeElement?.textContent, "Kuchnia");
 });
 
 void test("skip clears only the current selection, including multiple selections on the final step", () => {

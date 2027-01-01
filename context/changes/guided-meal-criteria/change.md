@@ -1,7 +1,7 @@
 ---
 change_id: guided-meal-criteria
 title: Guided meal criteria
-status: implemented
+status: impl_reviewed
 created: 2027-01-01
 updated: 2027-01-01
 archived_at: null
