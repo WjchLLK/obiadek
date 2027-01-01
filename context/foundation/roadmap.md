@@ -39,7 +39,7 @@ Gwiazda przewodnia to najmniejszy rezultat obejmujący rzeczywiste doświadczeni
 
 | ID | Change ID | Outcome (użytkownik może…) | Prerequisites | PRD refs | Status |
 | --- | --- | --- | --- | --- | --- |
-| S-01 | consistent-meal-flow | Przejść od strony startowej do listy zakupów w spójnym, czytelnym interfejsie. | — | US-01, FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-007 | in-progress |
+| S-01 | consistent-meal-flow | Przejść od strony startowej do listy zakupów w spójnym, czytelnym interfejsie. | — | US-01, FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-007 | done |
 | S-02 | guided-meal-criteria | Wybrać kryteria krok po kroku albo szybko przejść do propozycji. | S-01 | US-01, FR-002, FR-003, FR-004 | planning |
 | S-03 | clear-generation-wait | Rozpoznać oczekiwanie na propozycje i przepis oraz sterować dźwiękiem zakończenia. | S-01 | US-01, FR-003, FR-005 | proposed |
 
@@ -71,7 +71,7 @@ Brak osobnych elementów przygotowawczych. Istniejący przepływ pozwala wprowad
 - **Unknowns:**
   - Jaką konkretną postać powinien mieć styl interfejsu po sprawdzeniu kierunku pixel art? — Owner: użytkownik. Block: no.
 - **Risk:** Ujednolicenie wielu ekranów nie może pogorszyć czytelności na telefonie ani naruszyć istniejących funkcji; styl należy sprawdzić z użytkownikami zamiast go zakładać.
-- **Status:** in-progress
+- **Status:** done
 
 ### S-02: Wybór kryteriów krok po kroku
 
@@ -125,6 +125,8 @@ Brak osobnych elementów przygotowawczych. Istniejący przepływ pozwala wprowad
 - **M-1: Rodzinne planowanie obiadu** (`family-meal-planning`) — closed 2026-12-17. Rodzina może wybrać obiad, odczytać przepis i utworzyć listę zakupów do skopiowania lub udostępnienia.
 
 ## Done
+
+- **S-01: Użytkownik może przejść od strony startowej do listy zakupów w spójnym, czytelnym na telefonie interfejsie, zachowując dostęp, kryteria, propozycje, przepis i kopiowanie lub udostępnianie listy.** — Archived 2027-01-01 → `context/archive/2027-01-01-consistent-meal-flow/`. Lesson: —.
 
 Poniższe wpisy dotyczą M-1; identyfikatory wycinków są lokalne dla kamienia milowego.
 
