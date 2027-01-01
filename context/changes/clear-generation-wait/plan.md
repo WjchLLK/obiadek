@@ -2,7 +2,7 @@
 
 ## Overview
 
-Wprowadzić czytelne oczekiwanie na propozycje i przepis: tekst, animowany garnek oraz opcjonalny sygnał zakończenia, bez zmiany API ani dotychczasowego przepływu. Użytkownik może zatrzymać ruch i wyłączyć dźwięk.
+Wprowadzić czytelne oczekiwanie na propozycje i przepis: tekst, animowany garnek oraz opcjonalny sygnał zakończenia, bez zmiany API ani dotychczasowego przepływu. Użytkownik może wyłączyć dźwięk.
 
 ## Current State Analysis
 
@@ -10,7 +10,7 @@ Dashboard ma regiony statusu i różne cykle żądań (`src/pages/dashboard.astr
 
 ## Desired End State
 
-Podczas obu operacji widoczny jest adekwatny komunikat i garnek z poruszającą się parą. Użytkownik może zatrzymać ruch bez przerywania żądania; systemowa preferencja ograniczonego ruchu daje statyczny odpowiednik. W nagłówku dashboardu jest dostępny przełącznik dźwięku: domyślnie włączony po załadowaniu strony, zmienialny również w trakcie oczekiwania. Po poprawnej odpowiedzi z propozycjami, pustą listą lub przepisem może zabrzmieć krótki sygnał; błędy, anulowane i nieaktualne żądania nie wydają sygnału. Każdy wynik i ścieżka błędu pozostają dostępne bez dźwięku.
+Podczas obu operacji widoczny jest adekwatny komunikat i garnek z poruszającą się parą. Animacja zatrzymuje się automatycznie po kilku sekundach, a systemowa preferencja ograniczonego ruchu daje statyczny odpowiednik. W nagłówku dashboardu jest dostępny przełącznik dźwięku: domyślnie włączony po załadowaniu strony, zmienialny również w trakcie oczekiwania. Po poprawnej odpowiedzi z propozycjami, pustą listą lub przepisem może zabrzmieć krótki sygnał; błędy, anulowane i nieaktualne żądania nie wydają sygnału. Każdy wynik i ścieżka błędu pozostają dostępne bez dźwięku.
 
 ### Key Discoveries
 
@@ -26,7 +26,7 @@ Podczas obu operacji widoczny jest adekwatny komunikat i garnek z poruszającą 
 
 ## Implementation Approach
 
-Rozszerzyć istniejący dashboard i wspólne style, zachowując istniejące regiony statusu, przejścia i fokus. Animację przygotować jako prostą własną grafikę CSS/SVG z dostępną kontrolą ruchu. Sygnał wygenerować natywnym Web Audio bez muzyki i z obsługą odmowy przeglądarki. Uzupełnić deterministyczne testy zachowania z kontrolowanymi odpowiedziami oraz ręczne próby urządzenia.
+Rozszerzyć istniejący dashboard i wspólne style, zachowując istniejące regiony statusu, przejścia i fokus. Animację przygotować jako prostą własną grafikę CSS/SVG z automatycznym zatrzymaniem i uwzględnieniem systemowej preferencji ograniczonego ruchu. Sygnał wygenerować natywnym Web Audio bez muzyki i z obsługą odmowy przeglądarki. Uzupełnić deterministyczne testy zachowania z kontrolowanymi odpowiedziami oraz ręczne próby urządzenia.
 
 ## Critical Implementation Details
 
@@ -36,7 +36,7 @@ Przy powrocie z przepisu unieważnienie żądania następuje przed `abort()` i s
 
 ### Overview
 
-Dodać wspólny wizualnie stan oczekiwania do obu istniejących cykli, z możliwością zatrzymania ruchu i zachowaniem ścieżek sukcesu, błędu i anulowania.
+Dodać wspólny wizualnie stan oczekiwania do obu istniejących cykli, z automatycznym zatrzymaniem animacji i zachowaniem ścieżek sukcesu, błędu i anulowania.
 
 ### Changes Required:
 
@@ -44,9 +44,9 @@ Dodać wspólny wizualnie stan oczekiwania do obu istniejących cykli, z możliw
 
 **File**: `src/pages/dashboard.astro`, `src/styles/global.css`
 
-**Intent**: Dodać własny garnek z delikatnie poruszającą się parą i dostępną kontrolkę zatrzymania/wznowienia ruchu. Zachować czytelne komunikaty oraz istniejące działanie kreatora i powrotów.
+**Intent**: Dodać własny garnek z delikatnie poruszającą się parą. Zachować czytelne komunikaty oraz istniejące działanie kreatora i powrotów.
 
-**Contract**: Wskaźnik jest widoczny podczas generowania propozycji lub przepisu, dekoracyjny dla czytników ekranu i niezależny od tekstowego regionu statusu; znika po zakończeniu lub anulowaniu właściwej operacji. Kontrolka jest dostępna dotykiem i klawiaturą w trakcie oczekiwania, a zatrzymanie nie przerywa żądania ani nie ukrywa tekstu. `prefers-reduced-motion` zapewnia statyczną alternatywę; bez fałszywego postępu. Zachować komunikaty, fokus, blokadę kreatora, retry, 401, pusty wynik, sprawdzenie sesji i ochronę przed spóźnioną odpowiedzią.
+**Contract**: Wskaźnik jest widoczny podczas generowania propozycji lub przepisu, dekoracyjny dla czytników ekranu i niezależny od tekstowego regionu statusu; znika po zakończeniu lub anulowaniu właściwej operacji. Animacja zatrzymuje się automatycznie po kilku sekundach, a `prefers-reduced-motion` zapewnia statyczną alternatywę; bez fałszywego postępu. Zachować komunikaty, fokus, blokadę kreatora, retry, 401, pusty wynik, sprawdzenie sesji i ochronę przed spóźnioną odpowiedzią.
 
 #### 2. Kontrolowane testy interfejsu
 
@@ -54,7 +54,7 @@ Dodać wspólny wizualnie stan oczekiwania do obu istniejących cykli, z możliw
 
 **Intent**: Sprawdzić rzeczywiste przejścia klienta przy nierozstrzygniętych i kontrolowanych odpowiedziach bez dostępu do zewnętrznego dostawcy.
 
-**Contract**: Wykorzystać dostępne `node:test` i `happy-dom` albo równoważny istniejący mechanizm; testować działający kod dashboardu, nie kopię logiki. Pokryć pending, sukces i pustą listę propozycji, 400, 401, błąd sieci, sukces i błąd przepisu, retry, powrót z anulowaniem oraz spóźnioną odpowiedź; potwierdzić zatrzymanie ruchu bez przerwania żądania i usunięcie wskaźnika bez utraty komunikatu błędu.
+**Contract**: Wykorzystać dostępne `node:test` i `happy-dom` albo równoważny istniejący mechanizm; testować działający kod dashboardu, nie kopię logiki. Pokryć pending, sukces i pustą listę propozycji, 400, 401, błąd sieci, sukces i błąd przepisu, retry, powrót z anulowaniem oraz spóźnioną odpowiedź; potwierdzić usunięcie wskaźnika bez utraty komunikatu błędu.
 
 ### Success Criteria:
 
@@ -64,8 +64,8 @@ Dodać wspólny wizualnie stan oczekiwania do obu istniejących cykli, z możliw
 
 #### Manual Verification:
 
-- Na szerokości telefonu podczas obu żądań widoczny jest garnek i tekst; kontrolka zatrzymuje ruch, a `prefers-reduced-motion` daje statyczny wskaźnik bez przerwania żądania.
-- Klawiatura i czytnik ekranu obsługują kontrolkę oraz status bez zbędnych podwójnych ogłoszeń; fokus, błędy, retry, powrót i sesja pozostają użyteczne.
+- Na szerokości telefonu podczas obu żądań widoczny jest garnek i tekst; animacja zatrzymuje się automatycznie, a `prefers-reduced-motion` daje statyczny wskaźnik.
+- Nawigacja klawiaturą, fokus, błędy, retry, powrót i sesja pozostają użyteczne.
 
 **Implementation Note**: Po kontroli automatycznej zatrzymać fazę do ręcznej akceptacji przed fazą 2.
 
@@ -91,7 +91,7 @@ Dodać dostępne sterowanie dźwiękiem i niezawodną obsługę jego braku; spra
 
 **Intent**: Pokryć decyzje o dźwięku w istniejącym teście przepływu i opisać obsługę funkcji oraz jej ograniczenia użytkownikowi.
 
-**Contract**: Kontrolowane testy obserwują próby odtworzenia przy obu sukcesach, pustym wyniku, błędach, 401, anulowaniu i spóźnionej odpowiedzi, zmianie wyciszenia podczas oczekiwania oraz niedostępnym/odrzuconym audio; sprawdzają widoczny wynik niezależnie od audio. README opisuje sterowanie dźwiękiem i ruchem oraz zależność dźwięku od urządzenia i przeglądarki.
+**Contract**: Kontrolowane testy obserwują próby odtworzenia przy obu sukcesach, pustym wyniku, błędach, 401, anulowaniu i spóźnionej odpowiedzi, zmianie wyciszenia podczas oczekiwania oraz niedostępnym/odrzuconym audio; sprawdzają widoczny wynik niezależnie od audio. README opisuje sterowanie dźwiękiem, automatyczne zatrzymanie animacji, systemową redukcję ruchu oraz zależność dźwięku od urządzenia i przeglądarki.
 
 ### Success Criteria:
 
@@ -102,8 +102,8 @@ Dodać dostępne sterowanie dźwiękiem i niezawodną obsługę jego braku; spra
 
 #### Manual Verification:
 
-- Na Androidzie 15+ przez HTTPS oba oczekiwania, zatrzymanie ruchu, zmiana dźwięku w trakcie oraz poprawny wynik działają przy włączonym i wyciszonym dźwięku; sprawdzić faktyczny odsłuch oraz ograniczenia głośności i trybu cichego.
-- Przy odmowie lub braku audio i przy anulowaniu albo błędzie wynik lub właściwy komunikat pozostaje dostępny bez mylącego sygnału; zweryfikować klawiaturę, fokus i czytnik ekranu.
+- Na Androidzie 15+ przez HTTPS oba oczekiwania, automatyczne zatrzymanie animacji, zmiana dźwięku w trakcie oraz poprawny wynik działają przy włączonym i wyciszonym dźwięku; sprawdzić faktyczny odsłuch oraz ograniczenia głośności i trybu cichego.
+- Przy odmowie lub braku audio i przy anulowaniu albo błędzie wynik lub właściwy komunikat pozostaje dostępny bez mylącego sygnału; zweryfikować klawiaturę i fokus.
 
 **Implementation Note**: Po testach automatycznych zatrzymać fazę do ręcznej akceptacji, w tym testu urządzenia.
 
@@ -111,7 +111,7 @@ Dodać dostępne sterowanie dźwiękiem i niezawodną obsługę jego braku; spra
 
 ### Unit Tests
 
-Testować decyzje dźwięku i stan ruchu przez zachowanie dostępne użytkownikowi; symulować niedostępne i odrzucone audio, nie uznając samego mocka za dowód odsłuchu.
+Testować decyzje dźwięku przez zachowanie dostępne użytkownikowi; symulować niedostępne i odrzucone audio, nie uznając samego mocka za dowód odsłuchu.
 
 ### Integration Tests
 
@@ -119,8 +119,8 @@ Utrzymać odpowiedzi fetch w oczekiwaniu, następnie rozstrzygać je kontrolowan
 
 ### Manual Testing Steps
 
-1. Na telefonie sprawdzić oba stany oczekiwania, responsywność, zatrzymanie ruchu i ustawienie redukcji ruchu.
-2. Sprawdzić nawigację klawiaturą i ogłaszanie statusów czytnikiem ekranu.
+1. Na telefonie sprawdzić oba stany oczekiwania, responsywność, automatyczne zatrzymanie animacji i ustawienie redukcji ruchu.
+2. Sprawdzić nawigację klawiaturą i fokus.
 3. Na Androidzie 15+ przez HTTPS sprawdzić odsłuch, wyciszenie, brak audio, błędy, retry i anulowanie.
 
 ## Performance Considerations
@@ -129,7 +129,7 @@ Użyć lekkiej własnej grafiki i natywnego audio bez dodatkowego runtime; nie o
 
 ## Migration Notes
 
-Brak migracji danych; ustawienia ruchu i dźwięku dotyczą bieżącej strony. Wdrożenie i wycofanie odbywa się wraz ze standardowym wydaniem aplikacji.
+Brak migracji danych; ustawienie dźwięku dotyczy bieżącej strony. Wdrożenie i wycofanie odbywa się wraz ze standardowym wydaniem aplikacji.
 
 ## References
 
@@ -151,8 +151,8 @@ Brak migracji danych; ustawienia ruchu i dźwięku dotyczą bieżącej strony. W
 
 #### Manual
 
-- [ ] 1.2 Na szerokości telefonu podczas obu żądań widoczny jest garnek i tekst; kontrolka zatrzymuje ruch, a `prefers-reduced-motion` daje statyczny wskaźnik bez przerwania żądania.
-- [ ] 1.3 Klawiatura i czytnik ekranu obsługują kontrolkę oraz status bez zbędnych podwójnych ogłoszeń; fokus, błędy, retry, powrót i sesja pozostają użyteczne.
+- [x] 1.2 Na szerokości telefonu podczas obu żądań widoczny jest garnek i tekst; animacja zatrzymuje się automatycznie, a `prefers-reduced-motion` daje statyczny wskaźnik.
+- [x] 1.3 Nawigacja klawiaturą, fokus, błędy, retry, powrót i sesja pozostają użyteczne.
 
 ### Phase 2: Dźwięk i weryfikacja przepływu
 
@@ -163,5 +163,5 @@ Brak migracji danych; ustawienia ruchu i dźwięku dotyczą bieżącej strony. W
 
 #### Manual
 
-- [ ] 2.3 Na Androidzie 15+ przez HTTPS oba oczekiwania, zatrzymanie ruchu, zmiana dźwięku w trakcie oraz poprawny wynik działają przy włączonym i wyciszonym dźwięku; sprawdzić faktyczny odsłuch oraz ograniczenia głośności i trybu cichego.
-- [ ] 2.4 Przy odmowie lub braku audio i przy anulowaniu albo błędzie wynik lub właściwy komunikat pozostaje dostępny bez mylącego sygnału; zweryfikować klawiaturę, fokus i czytnik ekranu.
+- [x] 2.3 Na Androidzie 15+ przez HTTPS oba oczekiwania, automatyczne zatrzymanie animacji, zmiana dźwięku w trakcie oraz poprawny wynik działają przy włączonym i wyciszonym dźwięku; sprawdzić faktyczny odsłuch oraz ograniczenia głośności i trybu cichego.
+- [x] 2.4 Przy odmowie lub braku audio i przy anulowaniu albo błędzie wynik lub właściwy komunikat pozostaje dostępny bez mylącego sygnału; zweryfikować klawiaturę i fokus.

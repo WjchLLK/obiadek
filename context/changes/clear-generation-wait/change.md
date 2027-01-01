@@ -1,7 +1,7 @@
 ---
 change_id: clear-generation-wait
 title: Clear generation wait
-status: implemented
+status: impl_reviewed
 created: 2027-01-01
 updated: 2027-01-01
 archived_at: null

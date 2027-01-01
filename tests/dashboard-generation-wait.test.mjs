@@ -114,6 +114,8 @@ async function openRecipe(app) {
   app.submit();
   app.requests[0].resolve(response(200, proposals));
   await tick();
+  assert.equal(app.element("#proposal-wait").hidden, true);
+  assert.equal(app.element("#results").hidden, false);
   app.click("#proposal-list button");
 }
 
@@ -140,7 +142,14 @@ void test("empty results and proposal errors stop waiting without losing message
     await tick();
     assert.equal(app.element("#proposal-wait").hidden, true, kind);
     if (kind === "401") assert.equal(app.element("#session-expired").hidden, false);
-    else assert.notEqual(app.element("#message").textContent, "", kind);
+    else {
+      const expected = {
+        empty: "Nie wygenerowano propozycji dla tych kryteriów. Spróbuj je zmienić.",
+        400: "Sprawdź podane kryteria.",
+        network: "Usługa jest teraz niedostępna. Spróbuj ponownie.",
+      };
+      assert.equal(app.element("#message").textContent, expected[kind], kind);
+    }
     assert.equal(app.soundCount(), kind === "empty" ? 1 : 0, kind);
   }
 });
@@ -178,10 +187,13 @@ void test("unavailable or rejected audio does not block visible results", async 
   for (const mode of ["missing", "rejected", "broken"]) {
     const app = setup(/** @type {"missing" | "rejected" | "broken"} */ (mode));
     await openRecipe(app);
+    assert.equal(app.element("#message").textContent, "", mode);
     app.requests[1].resolve(response(200, recipe));
     await tick();
     assert.equal(app.soundCount(), 0, mode);
     assert.equal(app.element("#recipe-content").hidden, false, mode);
+    assert.equal(app.element("#recipe-status").textContent, "", mode);
+    assert.equal(app.element("#retry-recipe").hidden, true, mode);
   }
 });
 

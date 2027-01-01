@@ -159,7 +159,8 @@ generate a recipe for the requested number of people. AI-generated recipes are n
 content before use. Returning to proposals or criteria preserves the current selections until the page is refreshed.
 
 While proposals or a recipe are generated, a pot illustration and a status message indicate that the app is working.
-The animation stops automatically after a few seconds and is disabled by the device's reduced-motion setting.
+When a proposal search starts, the page scrolls the status and illustration into view. The animation stops automatically
+after a few seconds and is disabled by the device's reduced-motion setting; there is no separate animation control.
 The dashboard's sound control is on by default and can be changed while waiting; its setting resets on refresh.
 A short signal may play when generation succeeds, including an empty proposal list. Sound depends on the browser,
 device, volume and silent-mode settings; results remain visible if playback is unavailable.
@@ -170,6 +171,8 @@ Clipboard and system sharing require HTTPS (or localhost) and browser support; i
 and copy the displayed text manually. Sharing transfers text to the system menu, not a guarantee of delivery.
 
 Run the deterministic tests with `node --test tests/shopping-list.test.mjs tests/meal-recipe.test.mjs tests/openrouter.test.mjs tests/meal-proposals.test.mjs`.
+For the criteria wizard and generation feedback, run
+`node --test tests/dashboard-generation-wait.test.mjs tests/criteria-wizard.test.mjs`.
 For a manual smoke test, sign in on a local instance configured with a real OpenRouter key, submit criteria on
 `/dashboard`, select a proposal and check the recipe, shopping list and return flow. Test empty and error responses and
 device API success, denial and cancellation with controlled responses; never use production secrets in CI. Controlled
